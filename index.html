@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECE2003 Assessing Children's Learning - Practice Quiz v2</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --success-color: #27ae60;
+            --error-color: #c0392b;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 2px solid #eaeaea;
+            padding-bottom: 20px;
+        }
+
+        header h1 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+
+        header p {
+            color: #666;
+            font-size: 15px;
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            border-left: 4px solid var(--secondary-color);
+            padding-left: 12px;
+            margin-top: 35px;
+            margin-bottom: 25px;
+            font-size: 20px;
+        }
+
+        .question-card {
+            background: #fafbfc;
+            border: 1px solid #e1e4e8;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .question-card.correct-ans {
+            border-color: var(--success-color);
+            background-color: #f0fdf4;
+        }
+
+        .question-card.incorrect-ans {
+            border-color: var(--error-color);
+            background-color: #fdf2f2;
+        }
+
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #24292e;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+            box-sizing: border-box;
+            margin-top: 5px;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.15);
+        }
+
+        .options-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .options-list li {
+            margin-bottom: 10px;
+        }
+
+        .options-list label {
+            display: flex;
+            align-items: center;
+            padding: 10px 14px;
+            background: #ffffff;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .options-list label:hover {
+            background: #f3f4f6;
+            border-color: #9ca3af;
+        }
+
+        .options-list input[type="radio"] {
+            margin-right: 12px;
+            transform: scale(1.1);
+        }
+
+        .feedback {
+            margin-top: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            display: none;
+        }
+
+        .feedback.correct {
+            color: var(--success-color);
+        }
+
+        .feedback.incorrect {
+            color: var(--error-color);
+        }
+
+        .btn-container {
+            text-align: center;
+            margin-top: 40px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .btn {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-reset {
+            background-color: #7f8c8d;
+        }
+
+        .btn-reset:hover {
+            background-color: #707b7c;
+        }
+
+        .score-display {
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>ECE2003 Assessing Children's Learning</h1>
+        <p>Interactive Self-Check Quiz on Checklists & Rating Scales (Version 2)</p>
+    </header>
+
+    <form id="quizForm">
+        <!-- Fill in the Blanks Section -->
+        <div class="section-title">Part 1: Fill-in-the-Blanks</div>
+
+        <div class="question-card" id="fib-q1">
+            <div class="question-text">1. A quantitative observational tool that records whether a clearly defined behavior or skill is present or absent using a yes-or-no format is called a <input type="text" id="fib1" placeholder="Type your answer..."></div>
+            <div class="feedback" id="fib1-fb"></div>
+        </div>
+
+        <div class="question-card" id="fib-q2">
+            <div class="question-text">2. The term used to describe rater bias where one favorable or unfavorable impression spills over into every rating on a scale is known as the <input type="text" id="fib2" placeholder="Type your answer..."> effect.</div>
+            <div class="feedback" id="fib2-fb"></div>
+        </div>
+
+        <div class="question-card" id="fib-q3">
+            <div class="question-text">3. Unlike checklists, a rating scale records the estimated degree or <input type="text" id="fib3" placeholder="Type your answer..."> of a characteristic rather than just whether it occurred.</div>
+            <div class="feedback" id="fib3-fb"></div>
+        </div>
+
+        <div class="question-card" id="fib-q4">
+            <div class="question-text">4. The two common rating-scale formats highlighted in the lecture are numerical and <input type="text" id="fib4" placeholder="Type your answer...">.</div>
+            <div class="feedback" id="fib4-fb"></div>
+        </div>
+
+        <div class="question-card" id="fib-q5">
+            <div class="question-text">5. Assessment helps educators notice development, plan responsive experiences, and communicate <input type="text" id="fib5" placeholder="Type your answer...">.</div>
+            <div class="feedback" id="fib5-fb"></div>
+        </div>
+
+        <!-- Multiple Choice Section -->
+        <div class="section-title">Part 2: Multiple-Choice Questions</div>
+
+        <div class="question-card" id="mc-q1">
+            <div class="question-text">1. What is the primary characteristic of a checklist?</div>
+            <ul class="options-list">
+                <li><label><input type="radio" name="mc1" value="A"> A) It provides a detailed narrative account of all classroom interactions.</label></li>
+                <li><label><input type="radio" name="mc1" value="B"> B) It records whether a clearly defined behavior or skill is present or absent.</label></li>
+                <li><label><input type="radio" name="mc1" value="C"> C) It measures the frequency of a behavior using a five-point numerical scale.</label></li>
+                <li><label><input type="radio" name="mc1" value="D"> D) It relies entirely on open-ended descriptive notes taken during unstructured free play.</label></li>
+            </ul>
+            <div class="feedback" id="mc1-fb"></div>
+        </div>
+
+        <div class="question-card" id="mc-q2">
+            <div class="question-text">2. Which of the following is a recognized limitation of using checklists in early childhood observations?</div>
+            <ul class="options-list">
+                <li><label><input type="radio" name="mc2" value="A"> A) They take too much time to administer during normal daily routines.</label></li>
+                <li><label><input type="radio" name="mc2" value="B"> B) Simple yes-or-no marks may lose important context and detail.</label></li>
+                <li><label><input type="radio" name="mc2" value="C"> C) They require complex statistical analysis to interpret results.</label></li>
+                <li><label><input type="radio" name="mc2" value="D"> D) They cannot be used across different developmental areas.</label></li>
+            </ul>
+            <div class="feedback" id="mc2-fb"></div>
+        </div>
+
+        <div class="question-card" id="mc-q3">
+            <div class="question-text">3. In a numerical rating scale, how are choices typically designated?</div>
+            <ul class="options-list">
+                <li><label><input type="radio" name="mc3" value="A"> A) By marking a continuous line with descriptive adjectives</label></li>
+                <li><label><input type="radio" name="mc3" value="B"> B) By binary yes-or-no checkboxes</label></li>
+                <li><label><input type="radio" name="mc3" value="C"> C) By assigned sequential number values with defined meanings</label></li>
+                <li><label><input type="radio" name="mc3" value="D"> D) By selecting emotional face icons matched to the child's age</label></li>
+            </ul>
+            <div class="feedback" id="mc3-fb"></div>
+        </div>
+
+        <div class="question-card" id="mc-q4">
+            <div class="question-text">4. According to the lecture guidelines, which of the following helps make ratings more dependable and reduces avoidable bias?</div>
+            <ul class="options-list">
+                <li><label><input type="radio" name="mc4" value="A"> A) Relying purely on subjective first impressions</label></li>
+                <li><label><input type="radio" name="mc4" value="B"> B) Ramping up the total number of items to over one hundred per session</label></li>
+                <li><label><input type="radio" name="mc4" value="C"> C) Utilizing clear criteria, enough evidence from repeated observations, and knowing the child</label></li>
+                <li><label><input type="radio" name="mc4" value="D"> D) Limiting observations strictly to artificial testing environments</label></li>
+            </ul>
+            <div class="feedback" id="mc4-fb"></div>
+        </div>
+
+        <div class="question-card" id="mc-q5">
+            <div class="question-text">5. Which of the following best describes the purpose of assessment in early childhood education as outlined in the lecture?</div>
+            <ul class="options-list">
+                <li><label><input type="radio" name="mc5" value="A"> A) To rank children against one another for competitive tracking</label></li>
+                <li><label><input type="radio" name="mc5" value="B"> B) To notice development, plan responsive experiences, and communicate progress</label></li>
+                <li><label><input type="radio" name="mc5" value="C"> C) To grade teachers on classroom management efficiency</label></li>
+                <li><label><input type="radio" name="mc5" value="D"> D) To diagnose clinical medical conditions and prescribe treatments</label></li>
+            </ul>
+            <div class="feedback" id="mc5-fb"></div>
+        </div>
+
+        <div class="score-display" id="scoreDisplay"></div>
+
+        <div class="btn-container">
+            <button type="button" class="btn" onclick="checkAnswers()">Check Answers</button>
+            <button type="button" class="btn btn-reset" onclick="resetQuiz()">Reset Quiz</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    function normalize(str) {
+        return str.trim().toLowerCase();
+    }
+
+    function checkAnswers() {
+        let score = 0;
+        let total = 10;
+
+        // FIB 1
+        let fib1Val = normalize(document.getElementById('fib1').value);
+        let fib1Card = document.getElementById('fib-q1');
+        let fib1Fb = document.getElementById('fib1-fb');
+        if (fib1Val === 'checklist' || fib1Val === '檢核表') {
+            score++;
+            fib1Card.className = 'question-card correct-ans';
+            fib1Fb.className = 'feedback correct';
+            fib1Fb.innerHTML = '✓ Correct!';
+        } else {
+            fib1Card.className = 'question-card incorrect-ans';
+            fib1Fb.className = 'feedback incorrect';
+            fib1Fb.innerHTML = '✗ Incorrect. Correct answer: Checklist';
+        }
+        fib1Fb.style.display = 'block';
+
+        // FIB 2
+        let fib2Val = normalize(document.getElementById('fib2').value);
+        let fib2Card = document.getElementById('fib-q2');
+        let fib2Fb = document.getElementById('fib2-fb');
+        if (fib2Val === 'halo') {
+            score++;
+            fib2Card.className = 'question-card correct-ans';
+            fib2Fb.className = 'feedback correct';
+            fib2Fb.innerHTML = '✓ Correct!';
+        } else {
+            fib2Card.className = 'question-card incorrect-ans';
+            fib2Fb.className = 'feedback incorrect';
+            fib2Fb.innerHTML = '✗ Incorrect. Correct answer: halo';
+        }
+        fib2Fb.style.display = 'block';
+
+        // FIB 3
+        let fib3Val = normalize(document.getElementById('fib3').value);
+        let fib3Card = document.getElementById('fib-q3');
+        let fib3Fb = document.getElementById('fib3-fb');
+        if (fib3Val === 'frequency') {
+            score++;
+            fib3Card.className = 'question-card correct-ans';
+            fib3Fb.className = 'feedback correct';
+            fib3Fb.innerHTML = '✓ Correct!';
+        } else {
+            fib3Card.className = 'question-card incorrect-ans';
+            fib3Fb.className = 'feedback incorrect';
+            fib3Fb.innerHTML = '✗ Incorrect. Correct answer: frequency';
+        }
+        fib3Fb.style.display = 'block';
+
+        // FIB 4
+        let fib4Val = normalize(document.getElementById('fib4').value);
+        let fib4Card = document.getElementById('fib-q4');
+        let fib4Fb = document.getElementById('fib4-fb');
+        if (fib4Val === 'graphic') {
+            score++;
+            fib4Card.className = 'question-card correct-ans';
+            fib4Fb.className = 'feedback correct';
+            fib4Fb.innerHTML = '✓ Correct!';
+        } else {
+            fib4Card.className = 'question-card incorrect-ans';
+            fib4Fb.className = 'feedback incorrect';
+            fib4Fb.innerHTML = '✗ Incorrect. Correct answer: graphic';
+        }
+        fib4Fb.style.display = 'block';
+
+        // FIB 5
+        let fib5Val = normalize(document.getElementById('fib5').value);
+        let fib5Card = document.getElementById('fib-q5');
+        let fib5Fb = document.getElementById('fib5-fb');
+        if (fib5Val === 'progress') {
+            score++;
+            fib5Card.className = 'question-card correct-ans';
+            fib5Fb.className = 'feedback correct';
+            fib5Fb.innerHTML = '✓ Correct!';
+        } else {
+            fib5Card.className = 'question-card incorrect-ans';
+            fib5Fb.className = 'feedback incorrect';
+            fib5Fb.innerHTML = '✗ Incorrect. Correct answer: progress';
+        }
+        fib5Fb.style.display = 'block';
+
+        // MC Answers Key
+        const mcAnswers = {
+            mc1: 'B',
+            mc2: 'B',
+            mc3: 'C',
+            mc4: 'C',
+            mc5: 'B'
+        };
+
+        for (let key in mcAnswers) {
+            let card = document.getElementById(key.replace('mc', 'mc-q'));
+            let fb = document.getElementById(key + '-fb');
+            let selected = document.querySelector('input[name="' + key + '"]:checked');
+
+            if (selected) {
+                if (selected.value === mcAnswers[key]) {
+                    score++;
+                    card.className = 'question-card correct-ans';
+                    fb.className = 'feedback correct';
+                    fb.innerHTML = '✓ Correct!';
+                } else {
+                    card.className = 'question-card incorrect-ans';
+                    fb.className = 'feedback incorrect';
+                    fb.innerHTML = '✗ Incorrect. Correct answer: ' + mcAnswers[key];
+                }
+            } else {
+                card.className = 'question-card incorrect-ans';
+                fb.className = 'feedback incorrect';
+                fb.innerHTML = '✗ No answer selected. Correct answer: ' + mcAnswers[key];
+            }
+            fb.style.display = 'block';
+        }
+
+        // Show Score
+        let scoreDisplay = document.getElementById('scoreDisplay');
+        scoreDisplay.innerHTML = `Your Total Score: ${score} / ${total} (${Math.round((score/total)*100)}%)`;
+        scoreDisplay.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetQuiz() {
+        document.getElementById('quizForm').reset();
+        let cards = document.querySelectorAll('.question-card');
+        cards.forEach(card => card.className = 'question-card');
+        let feedbacks = document.querySelectorAll('.feedback');
+        feedbacks.forEach(fb => {
+            fb.style.display = 'none';
+            fb.innerHTML = '';
+        });
+        document.getElementById('scoreDisplay').innerHTML = '';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
