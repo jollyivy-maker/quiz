@@ -1,0 +1,337 @@
+<!DOCTYPE html><html lang="en"><head><meta name="x-poe-datastore-behavior" content="local_only"><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECE2003 Lecture 11 Quiz – Data Interpretation</title>
+<style>
+  :root{
+    --primary:#3b5bdb; --primary-dark:#2f4ac0;
+    --ok:#2b8a3e; --ok-bg:#ebfbee;
+    --bad:#c92a2a; --bad-bg:#fff5f5;
+    --bg:#f4f6fb; --card:#ffffff; --muted:#666;
+  }
+  *{box-sizing:border-box}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+       background:var(--bg);margin:0;color:#222;line-height:1.55}
+  header{background:linear-gradient(135deg,var(--primary),#5f3dc4);color:#fff;
+         padding:28px 16px;text-align:center}
+  header h1{margin:0 0 6px;font-size:1.6rem}
+  header p{margin:2px 0;opacity:.92}
+  main{max-width:820px;margin:0 auto;padding:20px 14px 60px}
+  .intro{background:var(--card);border-left:5px solid var(--primary);
+         padding:14px 18px;border-radius:8px;margin-bottom:20px;
+         box-shadow:0 1px 4px rgba(0,0,0,.06)}
+  h2.section{margin:30px 0 12px;color:var(--primary-dark);font-size:1.25rem;
+             border-bottom:2px solid #dbe4ff;padding-bottom:6px}
+  .card{background:var(--card);border-radius:10px;padding:16px 18px;margin-bottom:14px;
+        box-shadow:0 1px 4px rgba(0,0,0,.07);border:2px solid transparent}
+  .card.correct{border-color:var(--ok)}
+  .card.incorrect{border-color:var(--bad)}
+  .qtext{font-weight:600;margin:0 0 10px}
+  .qnum{color:var(--primary);margin-right:4px}
+  label.opt{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;margin:5px 0;
+            border:1px solid #e3e6ee;border-radius:7px;cursor:pointer;transition:background .15s}
+  label.opt:hover{background:#f1f3ff}
+  label.opt input{margin-top:4px}
+  label.opt.right{background:var(--ok-bg);border-color:var(--ok)}
+  label.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+  .blank-input{padding:8px 10px;border:1px solid #c5cad6;border-radius:6px;
+               font-size:1rem;width:100%;max-width:320px}
+  .blank-input.right{border-color:var(--ok);background:var(--ok-bg)}
+  .blank-input.wrong{border-color:var(--bad);background:var(--bad-bg)}
+  .feedback{display:none;margin-top:10px;padding:10px 12px;border-radius:6px;font-size:.95rem}
+  .feedback.show{display:block}
+  .feedback.ok{background:var(--ok-bg);color:#1f5f2c}
+  .feedback.no{background:var(--bad-bg);color:#8a1c1c}
+  .buttons{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:26px 0 10px}
+  button{font-size:1rem;padding:11px 22px;border:none;border-radius:8px;cursor:pointer;font-weight:600}
+  .btn-primary{background:var(--primary);color:#fff}
+  .btn-primary:hover{background:var(--primary-dark)}
+  .btn-secondary{background:#e9ecef;color:#333}
+  .btn-secondary:hover{background:#dee2e6}
+  #scoreBox{display:none;text-align:center;background:var(--card);border-radius:10px;
+            padding:18px;margin-top:16px;box-shadow:0 1px 6px rgba(0,0,0,.1)}
+  #scoreBox .big{font-size:2rem;font-weight:700;color:var(--primary)}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>ECE2003 Introduction to Assessment for Children's Learning</h1>
+  <p><strong>Lecture 11 Practice Quiz – Data Interpretation</strong></p>
+  <p>Self-check quiz · 10 Multiple Choice + 5 Fill in the Blanks</p>
+</header>
+
+<main>
+  <div class="intro">
+    <strong>Instructions:</strong>
+    <ul style="margin:6px 0 0;padding-left:20px">
+      <li>Answer all questions, then click <em>Check My Answers</em>.</li>
+      <li>Each question is worth 1 point (total 15).</li>
+      <li>For fill-in-the-blank questions, type one word or a short phrase. Capitals do not matter.</li>
+      <li>Read the explanations to review key ideas. Click <em>Try Again</em> to restart.</li>
+    </ul>
+  </div>
+
+  <h2 class="section">Part A: Multiple Choice (10 questions)</h2>
+  <div id="mcqContainer"></div>
+
+  <h2 class="section">Part B: Fill in the Blanks (5 questions)</h2>
+  <div id="fibContainer"></div>
+
+  <div class="buttons">
+    <button class="btn-primary" onclick="checkAnswers()">✔ Check My Answers</button>
+    <button class="btn-secondary" onclick="resetQuiz()">↺ Try Again</button>
+  </div>
+
+  <div id="scoreBox"></div>
+</main>
+
+<footer>ECE2003 · Lecture 11 · Practice quiz for self-study</footer>
+
+<script>
+const mcq = [
+  {
+    q: "When planning an effective observation, which of the following is NOT one of the recommended guidelines?",
+    options: [
+      "Be clear about the observation's purpose and child-related question",
+      "Choose a time and place when meaningful activity can be observed",
+      "Clear institutional and, when needed, parent permissions before observing",
+      "Join the children's activity so you can record from an insider's point of view"
+    ],
+    answer: 3,
+    explain: "The lecture advises observers to remain an observer rather than joining the activity. It is more difficult to be an objective observer while being an active participant."
+  },
+  {
+    q: "Two children in the same class often hit their peers. According to the lecture, what should the teacher keep in mind?",
+    options: [
+      "Both children are hitting for the same reason, so one strategy will fit both",
+      "The same behavior may have different causes, such as anger, fear, resentment, jealousy, panic, or defiance",
+      "Hitting is always a sign of defiance",
+      "The cause does not matter as long as the behavior stops"
+    ],
+    answer: 1,
+    explain: "\"The same behavior can mean different things in different children.\" Teachers need information about a child's physical being and the relationship among physical, emotional, and intellectual states."
+  },
+  {
+    q: "Which of the following statements is an objective record of observable behavior?",
+    options: [
+      "\"Amy stacked four blocks, then moved two blocks beside the window.\"",
+      "\"Amy was bored and wanted to play alone.\"",
+      "\"Amy seemed frustrated with the blocks.\"",
+      "\"Amy doesn't like building with other children.\""
+    ],
+    answer: 0,
+    explain: "Only option A describes what can actually be seen. Words like 'bored', 'wanted', 'frustrated', and 'doesn't like' add interpretations about feelings and motives."
+  },
+  {
+    q: "Observer A and Observer B watched Cyd (5;1) in the sand area. What mainly makes Observer B's record more useful for accurate interpretation?",
+    options: [
+      "It is shorter and easier to read",
+      "It includes the observer's opinions about Cyd's friendships",
+      "It records actions, movement, placement, and the child's exact words",
+      "It explains why Cyd wants to be the boss"
+    ],
+    answer: 2,
+    explain: "Observer A adds assumptions about boredom, friendship, and motives. Observer B records observable facts, which support more careful developmental interpretation."
+  },
+  {
+    q: "Which of the following is NOT one of the six areas to observe listed in the lecture?",
+    options: [
+      "Self-help skills",
+      "Creative representation",
+      "Social-emotional relations",
+      "Standardized test performance"
+    ],
+    answer: 3,
+    explain: "The six areas are: Language and literacy, Cognitive thinking, Creative representation, Physical development, Self-help skills, and Social-emotional relations."
+  },
+  {
+    q: "Why might an observer convert frequencies into percentages?",
+    options: [
+      "Percentages show the sheer magnitude of behaviors more accurately than frequencies",
+      "Percentages add context and make comparisons easier, e.g., visits to the science center compared with all classroom areas",
+      "Percentages remove the need to interpret the data",
+      "Percentages replace the need for tables and graphs"
+    ],
+    answer: 1,
+    explain: "Frequencies show the sheer magnitude of observed behaviors but do not lend themselves to easy comparisons. Percentages put the data in context, such as how the science center is used relative to children's available choices."
+  },
+  {
+    q: "Which visual presentation is correctly matched with its example from the lecture?",
+    options: [
+      "Table – teachers' questioning styles shown as slices of a circle",
+      "Pie chart – children's time spent on different activities throughout each day",
+      "Pie chart – percentages of teachers' use of questioning styles",
+      "Bar graph – percentages of teachers' questioning styles shown as slices of a circle"
+    ],
+    answer: 2,
+    explain: "The lecture gives a pie chart displaying percentages of teachers' use of questioning styles, and a bar graph showing children's time spent on different activities throughout each day."
+  },
+  {
+    q: "In the steps for designing and using observational instruments, which step comes directly after \"Analyze and present data\"?",
+    options: [
+      "Interpret the data",
+      "Collect data",
+      "Design a recording form",
+      "Define clear categories"
+    ],
+    answer: 0,
+    explain: "The sequence is: 1 Select a topic and question → 2 Choose an observation method → 3 Research the topic → 4 Define clear categories → 5 Design a recording form → 6 Collect data → 7 Analyze and present data → 8 Interpret the data → 9 Formulate follow-through plans."
+  },
+  {
+    q: "A record shows a child \"asked for help: 3 times\" and \"continued independently: 7 times.\" Which is the most reasonable, evidence-based conclusion?",
+    options: [
+      "The child is lazy when tasks become difficult",
+      "During this observation, the child continued independently more often than asking for help (7 of 10 instances, 70%)",
+      "The child never needs adult support",
+      "The child asks for help because they are spoiled at home"
+    ],
+    answer: 1,
+    explain: "Only option B stays within what the data supports. The other options add labels or guesses. Information that is still missing includes what the tasks were, when and why help was asked for, and the context and duration of the observation."
+  },
+  {
+    q: "In the report example, when did Carl have the most difficulty with attention maintenance and self-regulation?",
+    options: [
+      "During free play while working on a board design task",
+      "While being observed in his home",
+      "During large group circle time, when he had to listen without any visual-motor involvement",
+      "While participating in songs and circle time routines"
+    ],
+    answer: 2,
+    explain: "Carl was very focused during free play. His greatest difficulty was in large group circle time, the only occasion when he had to listen without any visual-motor involvement."
+  }
+];
+
+const fib = [
+  {
+    q: "Un-interpreted data are of no ________.",
+    answers: ["use"],
+    display: "use",
+    explain: "\"Un-interpreted data are of no use.\" After data are collected, interpretation is the next step in using an observational instrument."
+  },
+  {
+    q: "________ show how often behaviors or events occur (e.g., how often children quarrel during outside time).",
+    answers: ["frequencies","frequency","frequency counts","frequency count"],
+    display: "Frequencies",
+    explain: "Frequencies answer 'how often' questions, while percentages add context for comparison."
+  },
+  {
+    q: "When recording, observers should separate factual notes from later conclusions and ________.",
+    answers: ["interpretations","interpretation"],
+    display: "interpretations",
+    explain: "Capture exact language and observable behavior first, and keep interpretations separate."
+  },
+  {
+    q: "Observers protect ________ by omitting identifying child and school details.",
+    answers: ["confidentiality"],
+    display: "confidentiality",
+    explain: "Part of observing without disrupting is protecting confidentiality: leave out identifying details about the child and the school."
+  },
+  {
+    q: "To keep interpretation objective, observers should avoid ________ that can cloud attention to evidence.",
+    answers: ["labels","label","labeling","labelling"],
+    display: "labels",
+    explain: "Calling a child 'lazy,' 'spoiled,' or 'bored' can stop the observer from paying attention to what the child is actually doing. Observers should also check their personal biases and emotional responses, and remember that the same behavior may have different causes for different children."
+  }
+];
+
+const letters = ["A","B","C","D"];
+
+function render(){
+  const mc = document.getElementById("mcqContainer");
+  mc.innerHTML = mcq.map((item,i)=>`
+    <div class="card" id="mcq-card-${i}">
+      <p class="qtext"><span class="qnum">${i+1}.</span>${item.q}</p>
+      ${item.options.map((opt,j)=>`
+        <label class="opt" id="mcq-${i}-opt-${j}">
+          <input type="radio" name="mcq${i}" value="${j}">
+          <span><strong>${letters[j]}.</strong> ${opt}</span>
+        </label>`).join("")}
+      <div class="feedback" id="mcq-fb-${i}"></div>
+    </div>`).join("");
+
+  const fc = document.getElementById("fibContainer");
+  fc.innerHTML = fib.map((item,i)=>`
+    <div class="card" id="fib-card-${i}">
+      <p class="qtext"><span class="qnum">${i+11}.</span>${item.q}</p>
+      <input type="text" class="blank-input" id="fib-${i}" placeholder="Type your answer" autocomplete="off"
+             onkeydown="if(event.key==='Enter'){event.preventDefault();checkAnswers();}">
+      <div class="feedback" id="fib-fb-${i}"></div>
+    </div>`).join("");
+}
+
+function normalize(s){
+  return s.toLowerCase().trim()
+          .replace(/[-–—]/g," ")
+          .replace(/[.,!?;:"']/g,"")
+          .replace(/\s+/g," ");
+}
+
+function checkAnswers(){
+  let score = 0;
+
+  mcq.forEach((item,i)=>{
+    const card = document.getElementById(`mcq-card-${i}`);
+    const fb = document.getElementById(`mcq-fb-${i}`);
+    const chosen = document.querySelector(`input[name="mcq${i}"]:checked`);
+    item.options.forEach((_,j)=>document.getElementById(`mcq-${i}-opt-${j}`).classList.remove("right","wrong"));
+    document.getElementById(`mcq-${i}-opt-${item.answer}`).classList.add("right");
+
+    if(chosen && Number(chosen.value)===item.answer){
+      score++;
+      card.className="card correct";
+      fb.className="feedback show ok";
+      fb.innerHTML=`✅ <strong>Correct!</strong> ${item.explain}`;
+    } else {
+      if(chosen) document.getElementById(`mcq-${i}-opt-${chosen.value}`).classList.add("wrong");
+      card.className="card incorrect";
+      fb.className="feedback show no";
+      fb.innerHTML=`❌ <strong>${chosen ? "Incorrect." : "Not answered."}</strong> Correct answer: <strong>${letters[item.answer]}</strong>. ${item.explain}`;
+    }
+  });
+
+  fib.forEach((item,i)=>{
+    const card = document.getElementById(`fib-card-${i}`);
+    const input = document.getElementById(`fib-${i}`);
+    const fb = document.getElementById(`fib-fb-${i}`);
+    const val = normalize(input.value);
+    const ok = item.answers.map(normalize).includes(val);
+    input.classList.remove("right","wrong");
+    if(ok){
+      score++;
+      input.classList.add("right");
+      card.className="card correct";
+      fb.className="feedback show ok";
+      fb.innerHTML=`✅ <strong>Correct!</strong> ${item.explain}`;
+    } else {
+      input.classList.add("wrong");
+      card.className="card incorrect";
+      fb.className="feedback show no";
+      fb.innerHTML=`❌ <strong>${val ? "Incorrect." : "Not answered."}</strong> Answer: <strong>${item.display}</strong>. ${item.explain}`;
+    }
+  });
+
+  const total = mcq.length + fib.length;
+  const pct = Math.round(score/total*100);
+  let msg = pct>=90 ? "🌟 Excellent! You have a strong grasp of Lecture 11."
+          : pct>=70 ? "👍 Good job! Review the questions marked in red."
+          : pct>=50 ? "📘 Not bad. Revisit the lecture slides on objectivity and data analysis."
+          : "📖 Keep practicing. Review the lecture and try again.";
+  const box = document.getElementById("scoreBox");
+  box.style.display="block";
+  box.innerHTML=`<div>Your Score</div><div class="big">${score} / ${total} (${pct}%)</div><p>${msg}</p>`;
+  box.scrollIntoView({behavior:"smooth"});
+}
+
+function resetQuiz(){
+  render();
+  document.getElementById("scoreBox").style.display="none";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+render();
+</script>
+
+
+</body></html>
