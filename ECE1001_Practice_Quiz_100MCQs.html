@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECE1001 Foundations of Early Childhood Education — Practice Quiz</title>
+<style>
+  :root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --primary-light: #eff6ff;
+    --success: #16a34a;
+    --success-bg: #f0fdf4;
+    --success-border: #86efac;
+    --danger: #dc2626;
+    --danger-bg: #fef2f2;
+    --danger-border: #fca5a5;
+    --neutral-bg: #f8fafc;
+    --card-bg: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--neutral-bg);
+    color: var(--text-main);
+    line-height: 1.6;
+    padding-bottom: 60px;
+  }
+
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+    color: white;
+    padding: 28px 20px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(30, 58, 138, 0.15);
+  }
+
+  header h1 {
+    font-size: 1.65rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  header p {
+    font-size: 0.95rem;
+    opacity: 0.92;
+  }
+
+  .sticky-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  }
+
+  .bar-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .stats {
+    display: flex;
+    gap: 18px;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .stat-badge {
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+  }
+
+  .stat-score {
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--success-bg);
+    color: var(--success);
+  }
+
+  .btn-group {
+    display: flex;
+    gap: 10px;
+  }
+
+  button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 8px 16px;
+    transition: all 0.18s ease;
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: white;
+  }
+
+  .btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+  }
+
+  .btn-outline {
+    background: white;
+    color: var(--text-main);
+    border: 1px solid #cbd5e1;
+  }
+
+  .btn-outline:hover {
+    background: #f1f5f9;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 26px auto;
+    padding: 0 16px;
+  }
+
+  .info-banner {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #92400e;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .question-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    transition: border-color 0.2s;
+  }
+
+  .question-card.answered-correct {
+    border-left: 5px solid var(--success);
+  }
+
+  .question-card.answered-wrong {
+    border-left: 5px solid var(--danger);
+  }
+
+  .q-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 10px;
+  }
+
+  .q-num {
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .q-topic {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: #f1f5f9;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  .q-text {
+    font-size: 1.06rem;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 16px;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option-btn {
+    display: flex;
+    align-items: flex-start;
+    text-align: left;
+    width: 100%;
+    padding: 12px 15px;
+    background: #f8fafc;
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    font-size: 0.96rem;
+    font-weight: 400;
+    color: var(--text-main);
+    transition: all 0.15s ease;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    background: var(--primary-light);
+    border-color: #93c5fd;
+  }
+
+  .option-btn:disabled {
+    cursor: default;
+  }
+
+  .option-letter {
+    font-weight: 700;
+    margin-right: 12px;
+    min-width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #334155;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.82rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .option-btn.correct {
+    background: var(--success-bg);
+    border-color: var(--success);
+    color: #14532d;
+    font-weight: 600;
+  }
+
+  .option-btn.correct .option-letter {
+    background: var(--success);
+    color: white;
+  }
+
+  .option-btn.wrong {
+    background: var(--danger-bg);
+    border-color: var(--danger);
+    color: #7f1d1d;
+  }
+
+  .option-btn.wrong .option-letter {
+    background: var(--danger);
+    color: white;
+  }
+
+  .feedback {
+    margin-top: 14px;
+    padding: 12px 15px;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    display: none;
+  }
+
+  .feedback.show {
+    display: block;
+    animation: fadeIn 0.2s ease-in;
+  }
+
+  .feedback.correct {
+    background: var(--success-bg);
+    border: 1px solid var(--success-border);
+    color: #166534;
+  }
+
+  .feedback.wrong {
+    background: var(--danger-bg);
+    border: 1px solid var(--danger-border);
+    color: #991b1b;
+  }
+
+  .summary-card {
+    background: white;
+    border: 2px solid var(--primary);
+    border-radius: 14px;
+    padding: 28px;
+    text-align: center;
+    margin-top: 30px;
+    display: none;
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.12);
+  }
+
+  .summary-card.show {
+    display: block;
+  }
+
+  .summary-score {
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin: 10px 0;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.35rem; }
+    .question-card { padding: 18px 16px; }
+    .bar-inner { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>ECE1001 Foundations of Early Childhood Education</h1>
+  <p>Final Revision Self-Practice Quiz • 20 Random Questions per Attempt (100-Question Bank)</p>
+</header>
+
+<div class="sticky-bar">
+  <div class="bar-inner">
+    <div class="stats">
+      <span class="stat-badge" id="progressText">Answered: 0 / 20</span>
+      <span class="stat-score" id="scoreText">Score: 0</span>
+    </div>
+    <div class="btn-group">
+      <button class="btn-outline" onclick="revealAll()">Show All Answers</button>
+      <button class="btn-primary" onclick="startNewQuiz()">↻ New 20 Random Questions</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="info-banner">
+    <span>💡 <strong>How to practice:</strong> Click any option to check your answer immediately. Click <em>"New 20 Random Questions"</em> anytime for a fresh set!</span>
+  </div>
+
+  <div id="quizContainer"></div>
+
+  <div class="summary-card" id="summaryCard">
+    <h2>🎉 Practice Round Complete!</h2>
+    <div class="summary-score" id="finalScoreDisplay">0 / 20 (0%)</div>
+    <p id="finalMessage" style="color: #475569; margin-bottom: 18px;"></p>
+    <button class="btn-primary" style="padding: 12px 24px; font-size: 1rem;" onclick="startNewQuiz()">Start Another 20-Question Set</button>
+  </div>
+</div>
+
+<script>
+const QUESTION_BANK = [{"topic": "ECE Overview & HK System", "q": "According to Essa (2014), Early Childhood Education encompasses developmentally appropriate programs serving children from:", "options": ["Birth through 6 years of age", "Birth through 8 years of age", "2 through 6 years of age", "3 through 8 years of age"], "ans": 1, "exp": "Essa (2014, p. 417) defines ECE as encompassing developmentally appropriate programs that serve children from birth through 8 years of age."}, {"topic": "ECE Overview & HK System", "q": "In Hong Kong, kindergartens and kindergarten-cum-child care centres registered with the Education Bureau (EDB) provide services for children aged:", "options": ["0 to 2 years old", "2 to 5 years old", "3 to 6 years old", "4 to 7 years old"], "ans": 2, "exp": "Registered kindergartens (KG) in Hong Kong serve children from three to six years old (K1, K2, and K3)."}, {"topic": "ECE Overview & HK System", "q": "Which of the following correctly lists the three class levels offered in Hong Kong kindergartens?", "options": ["Nursery (K1), Lower Kindergarten (K2), Upper Kindergarten (K3)", "Infant (N1), Junior (K1), Senior (K2)", "Pre-Nursery (PN), Nursery (K1), Preparatory (K2)", "Toddler (T1), Lower (K1), Upper (K2)"], "ans": 0, "exp": "Hong Kong kindergartens offer nursery classes (K1), lower kindergarten (K2), and upper kindergarten (K3)."}, {"topic": "ECE Overview & HK System", "q": "Which government department oversees Child Care Centres (CCC) serving children aged 0–2 and 2–6 in Hong Kong?", "options": ["Education Bureau (EDB)", "Social Welfare Department (SWD)", "Department of Health (DH)", "Joint Office for Kindergartens and Child Care Centres"], "ans": 1, "exp": "Child Care Centres (CCC) and Crèches are overseen by the Social Welfare Department (SWD)."}, {"topic": "ECE Overview & HK System", "q": "Kindergarten-cum-Child Care Centres (serving ages 2–6, half-day/full-day) are regulated by the:", "options": ["Education Bureau alone", "Social Welfare Department alone", "Joint Office", "Home Affairs Department"], "ans": 2, "exp": "Kindergarten-cum-Child Care Centres fall under the cross-departmental supervision of the Joint Office."}, {"topic": "ECE Overview & HK System", "q": "A Crèche in Hong Kong serves children of which age group and operating mode?", "options": ["Age 0–2, Full day", "Age 0–2, Half day", "Age 2–6, Full day", "Age 3–6, Half day"], "ans": 0, "exp": "Crèches serve children aged 0–2 on a full-day basis under the Social Welfare Department."}, {"topic": "ECE Overview & HK System", "q": "What replaced the Pre-primary Education Voucher Scheme (PEVS) in Hong Kong starting in 2017?", "options": ["The Free Kindergarten Subsidy Act", "The Kindergarten Education Scheme", "The Child Care Support Grant", "The Early Years Direct Aid Program"], "ans": 1, "exp": "In 2017, the Pre-primary Education Voucher Scheme (2007–2017) was replaced and upgraded by the Kindergarten Education Scheme."}, {"topic": "ECE Overview & HK System", "q": "How does funding work under the current Kindergarten Education Scheme (2017–Present) in Hong Kong?", "options": ["Physical vouchers are mailed directly to parents", "Parents claim tax deductions at the end of the year", "The government provides direct subsidies to eligible non-profit kindergartens", "All private and non-profit kindergartens receive identical flat grants"], "ans": 2, "exp": "Under the Kindergarten Education Scheme, the government provides direct subsidies to eligible non-profit-making kindergartens rather than physical vouchers to parents."}, {"topic": "ECE Overview & HK System", "q": "Under the Kindergarten Education Scheme, government funding covers the full cost of half-day places at approximately what percentage of eligible local kindergartens?", "options": ["50%", "65%", "80%", "100%"], "ans": 2, "exp": "Direct funding covers the full cost of half-day places at about 80% of eligible local kindergartens."}, {"topic": "ECE Overview & HK System", "q": "Which of the following is NOT listed as a type of Child Care Service subsidized by the Social Welfare Department through NGOs?", "options": ["Occasional Child Care Service", "Extended Hours Service", "Residential Child Care Centre", "Private Tutorial Playgroup"], "ans": 3, "exp": "SWD subsidizes Child Care Centres, Kindergarten-cum-Child Care Centres, Occasional Child Care Service, Extended Hours Service, Residential Child Care Centres, and Day Crèches."}, {"topic": "ECE Overview & HK System", "q": "What is the primary purpose of the Occasional Child Care Service (暫託幼兒服務)?", "options": ["To provide permanent residential care for orphans", "To assist parents who temporarily cannot care for their young children due to work or other reasons", "To offer gifted academic training on weekends", "To replace standard primary school education"], "ans": 1, "exp": "SWD child care services assist parents who cannot take care of their young children temporarily due to work or other reasons."}, {"topic": "ECE Overview & HK System", "q": "Which ordinance in Hong Kong legislation specifically governs the registration, regulation, and inspection of child care centres?", "options": ["Cap. 279 Education Ordinance", "Cap. 243 Child Care Services Ordinance", "Cap. 213 Protection of Children and Juveniles Ordinance", "Cap. 57 Employment Ordinance"], "ans": 1, "exp": "Cap. 243 is the Child Care Services Ordinance, ensuring registration, regulation, inspection, and protection of children."}, {"topic": "ECE Overview & HK System", "q": "What are the three interrelated components of the Hong Kong Kindergarten Education Curriculum Framework?", "options": ["Reading, Writing, and Arithmetic", "Values, Attitudes, and Skills & Knowledge", "Play, Discipline, and Assessment", "Home, School, and Community"], "ans": 1, "exp": "The Kindergarten Education curriculum framework includes three interrelated components: Values, Attitudes, and Skills and Knowledge."}, {"topic": "ECE Overview & HK System", "q": "Regarding knowledge acquisition in the Hong Kong Kindergarten Education curriculum framework, emphasis is placed on:", "options": ["Memorizing primary school vocabulary lists", "Constructing basic knowledge and concepts", "Completing standardized written examinations", "Mastering bilingual grammar rules"], "ans": 1, "exp": "In the curriculum framework, knowledge acquisition emphasizes constructing basic knowledge and concepts rather than rote memorization."}, {"topic": "ECE Overview & HK System", "q": "Which five developmental domains are highlighted in the first Curriculum Aim of Hong Kong kindergarten education?", "options": ["Ethics, intellect, physique, social skills, and aesthetics (德、智、體、群、美)", "Language, mathematics, science, arts, and technology", "Emotional, cognitive, linguistic, moral, and spiritual", "Reading, speaking, listening, writing, and physical education"], "ans": 0, "exp": "Aim 1 fosters children's balanced development in ethics, intellect, physique, social skills, and aesthetics (德、智、體、群、美)."}, {"topic": "Curriculum, Space & Ethics", "q": "Which of the following is NOT one of the four official Curriculum Aims of Hong Kong kindergarten education?", "options": ["To help children develop good living habits and a strong, healthy body", "To foster an interest in learning, an inquisitive mind, and eagerness to explore", "To prepare children to pass competitive primary school entrance exams", "To instil positive values and attitudes in children"], "ans": 2, "exp": "The four aims focus on balanced development (五育), healthy living habits, curiosity/interest in learning, and positive values/attitudes—not exam preparation."}, {"topic": "Curriculum, Space & Ethics", "q": "When organizing kindergarten curriculum activities, teachers should maintain a balance between:", "options": ["Indoor and outdoor, gross and fine motor, and 'quiet' and 'active' activities", "Digital screen time and worksheet drills", "Teacher lectures and silent individual testing", "Competitive sports and academic tutoring"], "ans": 0, "exp": "Kindergarten curriculum activities balance indoor/outdoor, gross/fine motor, quiet/active, individual/group/class, and child-initiated/teacher-organized activities."}, {"topic": "Curriculum, Space & Ethics", "q": "Why should 'active' and 'quiet' activity corners be separated in a kindergarten classroom?", "options": ["To make it easier for parents to observe from the hallway", "To avoid groups of children disturbing each other", "To save space for teacher desks", "To comply with fire exit width laws"], "ans": 1, "exp": "Separating active and quiet corners prevents noise and movement from active play from disturbing children engaged in quiet concentration."}, {"topic": "Curriculum, Space & Ethics", "q": "According to guidelines on the arrangement of space in schools, how should classroom furniture and partitioning boards be sized?", "options": ["Standard adult height to last longer", "Adjusted to children's height", "Tall enough to block teachers' line of sight", "Fixed permanently to the floor"], "ans": 1, "exp": "The height of classroom furniture and partitioning boards should be adjusted to children's height for safety, comfort, and accessibility."}, {"topic": "Curriculum, Space & Ethics", "q": "Why should the layout of a kindergarten classroom be periodically changed according to the curriculum plan?", "options": ["To test children's spatial memory", "To give children a fresh impression and arouse learning interest, creativity, and exploration", "To wear down the flooring evenly", "To reduce cleaning duties"], "ans": 1, "exp": "Periodic layout changes aligned with the curriculum plan give children a fresh impression, arousing curiosity, creativity, and exploration."}, {"topic": "Curriculum, Space & Ethics", "q": "Under Professional Ethics for Students, what is the core concept guiding early childhood educators?", "options": ["Enforcing uniform behavior across all children", "Respecting the rights and uniqueness of young children and providing appropriate curriculum", "Prioritizing high-achieving learners", "Keeping strict emotional distance from children"], "ans": 1, "exp": "Educators must respect the rights and uniqueness of young children, treat every child fairly, and design activities based on their needs and abilities."}, {"topic": "Curriculum, Space & Ethics", "q": "Under Professional Ethics for Parents, how should an educator handle sensitive family information?", "options": ["Share it openly in parent newsletters as case examples", "Discuss it casually with other parents during pick-up", "Protect the privacy of families and children and maintain confidentiality", "Post anonymized stories on social media"], "ans": 2, "exp": "Educators have a responsibility to protect the privacy of families and children and maintain confidentiality regarding family-related information."}, {"topic": "Curriculum, Space & Ethics", "q": "Which of the following is an ethical responsibility of early childhood educators toward parents?", "options": ["Requiring all families to adopt identical parenting beliefs", "Providing guidance on preventing common childhood illnesses and caring for sick children at home", "Avoiding discussions about teaching methods with parents", "Discouraging parents from using community resources"], "ans": 1, "exp": "Responsibilities for parents include respecting family customs/beliefs, explaining learning progress, guiding illness prevention/home care, and connecting families to community resources."}, {"topic": "Curriculum, Space & Ethics", "q": "Under Professional Ethics for the Kindergarten (institution), educators are expected to:", "options": ["Abide by contracts and commitments, and never neglect duties for personal gain", "Accept private tutoring fees from parents of their own class", "Ignore school policies they personally disagree with", "Work outside their professional capacity without disclosure"], "ans": 0, "exp": "For the kindergarten, educators must abide by contracts/commitments, not neglect duties for personal gain, serve within capacity, and promote school policy improvements."}, {"topic": "Curriculum, Space & Ethics", "q": "When collaborating with colleagues, professional ethics require educators to:", "options": ["Avoid sharing teaching ideas to stay competitive", "Share opinions openly without malicious criticism and respect colleagues' diversity", "Criticize colleagues' mistakes in front of parents", "Only collaborate with colleagues of the same background"], "ans": 1, "exp": "Ethical conduct for colleagues includes respecting gender, race, religion, and culture, offering mutual support, and sharing opinions openly without malicious criticism."}, {"topic": "Curriculum, Space & Ethics", "q": "What is an early childhood educator's ethical responsibility toward Society?", "options": ["Focusing strictly on classroom walls and ignoring family welfare laws", "Helping society understand children's rights and ECE professionalism while respecting laws", "Lobbying against community involvement in schools", "Limiting services to wealthy neighborhoods"], "ans": 1, "exp": "For society, educators respect laws, provide quality services suited to community needs, and help the community understand child development and children's rights."}, {"topic": "Curriculum, Space & Ethics", "q": "Which statement best reflects how Hong Kong kindergartens operate?", "options": ["All kindergartens operate exclusively on a whole-day basis", "Most kindergartens operate on a half-day basis, while some offer whole-day classes as well", "Kindergartens only accept children on weekends", "Half-day kindergartens are illegal under Cap. 243"], "ans": 1, "exp": "Most kindergartens in Hong Kong operate on a half-day basis, with some offering whole-day classes as well."}, {"topic": "Curriculum, Space & Ethics", "q": "In classroom space management, how should broken furniture be handled?", "options": ["Taped together until the end of the school year", "Moved to the corner for children to climb on", "Checked regularly and replaced immediately if broken to prevent accidents", "Left for children to repair during woodwork"], "ans": 2, "exp": "Schools must check furniture regularly and replace broken items to ensure a safe, healthy learning environment and prevent accidents."}, {"topic": "Curriculum, Space & Ethics", "q": "Which of the following is an example of balancing 'individual, group, and class activities'?", "options": ["Having children complete worksheets alone all morning", "Combining quiet individual reading, small-group block building, and whole-class circle time", "Only conducting whole-class direct instruction", "Letting children play alone outdoors every day"], "ans": 1, "exp": "A well-rounded kindergarten schedule integrates individual, small-group, and whole-class activities."}, {"topic": "Curriculum, Space & Ethics", "q": "Why does the Kindergarten Education Curriculum Framework emphasize fostering self-confidence and self-care abilities?", "options": ["To reduce the number of teachers needed in classrooms", "Because holistic early development builds positive attitudes and lifelong learning foundations", "To train children for factory work", "To replace parental care at home"], "ans": 1, "exp": "The curriculum framework prioritizes fostering learning interest, positive values/attitudes, self-confidence, and self-care abilities for comprehensive development."}, {"topic": "Rousseau & Naturalism", "q": "Which of the following is NOT one of Rousseau's five principles of educational philosophy?", "options": ["Follow Nature (順應自然)", "Child-Centered (以兒童為本位)", "Intuitive Education (直觀教育)", "Standardized Academic Testing (標準化測驗)"], "ans": 3, "exp": "Rousseau's five principles are Follow Nature, Child-Centered, Harmonize Individual & Social Development, Intuitive Education, and Self-Directed Learning."}, {"topic": "Rousseau & Naturalism", "q": "What does Rousseau's principle 'Follow Nature' (順應自然) advocate in early childhood education?", "options": ["Forcing early reading and memorization before age 4", "Aligning education with the child's natural pace and respecting innate curiosity", "Keeping children indoors to protect them from germs", "Treating children as miniature adults"], "ans": 1, "exp": "'Follow Nature' means aligning education with the child's natural pace, respecting innate curiosity, and avoiding premature academics or forced memorization."}, {"topic": "Rousseau & Naturalism", "q": "Rousseau famously emphasized that 'Children are not miniature adults.' Which principle does this directly support?", "options": ["Child-Centered Education (以兒童為本位)", "Industrial Efficiency", "Social Conformity", "Rote Memorization"], "ans": 0, "exp": "Under Child-Centered education, children are recognized as distinct from miniature adults; learning must match their developmental stage, ability, and interest."}, {"topic": "Rousseau & Naturalism", "q": "According to Rousseau's principle of 'Intuitive Education' (直觀教育), how does learning begin?", "options": ["Through abstract lectures and textbook definitions", "By doing, observing, and interacting with concrete sensory experiences first", "By memorizing moral maxims", "Through written examinations"], "ans": 1, "exp": "Intuitive education holds that concrete sensory experience (doing, observing, interacting) comes first, and abstract ideas arrive only when the child is ready."}, {"topic": "Rousseau & Naturalism", "q": "Which classroom activity best exemplifies Rousseau's 'Intuitive Education'?", "options": ["Explaining the formula for gravity on a whiteboard", "Letting children drop a pinecone and a feather to observe how different weights fall", "Asking children to copy definitions of weight into notebooks", "Showing a slideshow on physics laws"], "ans": 1, "exp": "Dropping objects of different weights turns gravity into a visible, concrete sensory observation before abstract explanation."}, {"topic": "Rousseau & Naturalism", "q": "What is the role of the adult in supporting a child's learning according to Rousseau?", "options": ["A strict lecturer who imparts all scientific facts directly", "A facilitator who gives the child a taste for learning and methods to explore", "A passive bystander who provides no materials", "A disciplinarian enforcing rigid schedules"], "ans": 1, "exp": "Rousseau stated that the adult's role is a facilitator—not to make the child learned by force, but to give them a taste for sciences and methods of learning them."}, {"topic": "Rousseau & Naturalism", "q": "How does Rousseau's principle of 'Harmonizing Individual & Social Development' look in practice?", "options": ["Isolating children so society cannot corrupt them", "Small groups planning and building together, negotiating roles and sharing materials", "Ranking children individually on wall charts", "Assigning silent solo desk work"], "ans": 1, "exp": "Shared group activities where children negotiate roles, share materials, and listen to others harmonize personal growth with social empathy and cooperation."}, {"topic": "Rousseau & Naturalism", "q": "In Rousseau's view of 'Self-Directed Learning' (自動學習的能力), how does a teacher foster autonomy?", "options": ["By controlling every move the child makes", "By preparing a rich choice of materials and guiding reflection rather than controlling", "By rewarding compliance with candy", "By assigning identical crafts to every student"], "ans": 1, "exp": "The teacher prepares possibilities (a rich choice of materials) and guides reflection—never controlling every move—to build intrinsic motivation and confidence."}, {"topic": "Rousseau & Naturalism", "q": "Naturalistic Education (自然主義教育) rejects which of the following artificial constraints?", "options": ["Outdoor gardening and nature walks", "Rigid dress codes, compulsory routines, and standardized tests", "Sensory exploration with natural objects", "Child-led curiosity"], "ans": 1, "exp": "Naturalistic education rejects artificial constraints like rigid dress codes, compulsory routines, and standardized tests in favor of outdoor activity and nature study."}, {"topic": "Rousseau & Naturalism", "q": "Which modern early childhood movement is directly rooted in Rousseau's naturalistic philosophy?", "options": ["Forest School (森林學校)", "Kumon Math Drills", "Direct Instruction Phonics", "Boarding School Academies"], "ans": 0, "exp": "Forest School applies naturalistic education through outdoor projects, shelter building, careful tool use, and nature connection."}, {"topic": "Rousseau & Naturalism", "q": "What are the three core elements of the Forest School learning formula?", "options": ["Lecture + Memorization + Testing", "Challenge + Choice + Reflection", "Obedience + Routine + Safety", "Reading + Writing + Counting"], "ans": 1, "exp": "Forest School develops confidence and capability through 'Challenge + choice + reflection' in outdoor environments."}, {"topic": "Rousseau & Naturalism", "q": "Which of the following is a recognized benefit of Forest School under the category of 'Responsible Risk'?", "options": ["Eliminating all physical movement to prevent scrapes", "Developing judgment, safety awareness, and resilience", "Memorizing botanical Latin names", "Competing for trophies"], "ans": 1, "exp": "Forest School fosters physical/social skills, ecological inquiry, and 'responsible risk'—building judgment, safety, and resilience."}, {"topic": "Rousseau & Naturalism", "q": "Rousseau's quote, 'It is not your business to teach him the various sciences, but to give him a taste for them,' comes from his famous 1762 work:", "options": ["Émile (or On Education)", "Democracy and Education", "The Education of Man", "The Montessori Method"], "ans": 0, "exp": "Rousseau wrote this foundational principle of naturalistic, child-centered education in 1762 (Émile)."}, {"topic": "Rousseau & Naturalism", "q": "Under Rousseau's Child-Centered principle, if a teacher observes a child fascinated by open-ended block play, the teacher should:", "options": ["Stop the play so the child can do a math worksheet", "Use that interest to support an investigation of balance, force, and structure", "Tell the child how to build a specific castle step-by-step", "Put the blocks away until free time"], "ans": 1, "exp": "Following the child's interest allows open-ended block play to become a meaningful investigation of balance, force, and structure."}, {"topic": "Rousseau & Naturalism", "q": "Which type of activities does Naturalistic Education favor over rigid classroom routines?", "options": ["Outdoor activity, nature study, and gardening", "Flashcard drills and timed quizzes", "Quiet seatwork and copying", "Digital simulations of nature"], "ans": 0, "exp": "Naturalistic education favors outdoor activity, nature study, and gardening over artificial indoor constraints."}, {"topic": "Friedrich Froebel", "q": "Friedrich Froebel is historically recognized as the founder of the:", "options": ["Montessori Casa dei Bambini", "Kindergarten ('children's garden')", "Reggio Emilia Atelier", "Waldorf School"], "ans": 1, "exp": "Froebel founded the first kindergarten ('children's garden'), viewing children as seeds nurtured in a protective, stimulating environment."}, {"topic": "Friedrich Froebel", "q": "In Froebel's metaphor of the kindergarten, what is the role of the child and the teacher?", "options": ["The child is a blank slate; the teacher is a painter", "The child is a seed; the teacher is a gardener who prepares conditions and tends development without forcing the flower", "The child is clay; the teacher is a sculptor", "The child is an apprentice; the teacher is a master craftsman"], "ans": 1, "exp": "Froebel viewed the child as a seed growing through play, while the teacher acts like a gardener preparing conditions and tending growth without forcing it."}, {"topic": "Friedrich Froebel", "q": "What did Froebel call the specially designed educational play materials (such as balls, spheres, cubes, and blocks) he created for young children?", "options": ["Didactic Apparatus", "Educational Gifts (恩物)", "Loose Parts", "Sensory Trays"], "ans": 1, "exp": "Froebel designed 'educational gifts'—manipulative materials that allow children to explore natural and man-made forms and mathematical/geometric relationships."}, {"topic": "Friedrich Froebel", "q": "According to Froebel's teaching methods, education is:", "options": ["Solely preparation for adult employment", "Not preparation for life, but participation in daily life", "A series of academic hurdles", "Detached from family and home life"], "ans": 1, "exp": "Froebel emphasized that education is not preparation for life, but active participation in daily life."}, {"topic": "Friedrich Froebel", "q": "How did Froebel utilize music, songs, and circle games in the kindergarten?", "options": ["Only as background noise during nap time", "To support instruction, social interaction, and bonds between teacher, child, and family", "To train professional child choir singers", "As a punishment for restless children"], "ans": 1, "exp": "Froebel used songs and circle games with joined hands to make learning memorable, teach concepts joyfully, and strengthen teacher-child and parent-child bonds."}, {"topic": "Friedrich Froebel", "q": "Whom did Froebel encourage to sing songs at home to strengthen early bonds and learning?", "options": ["Mothers / parents", "Private music tutors", "Older siblings only", "School inspectors"], "ans": 0, "exp": "Froebel encouraged mothers to sing at home, recognizing that music builds strong parent-child relationships and reinforces concepts."}, {"topic": "Friedrich Froebel", "q": "Which of the following is included in Froebel's 'Living Legacy' in modern early childhood education?", "options": ["Play, Educational Gifts, Kindergarten, Four Instincts, and Music & Group Life", "Standardized IQ testing and tracked ability grouping", "Behaviorist token economies", "Computer-assisted literacy drills"], "ans": 0, "exp": "Froebel's living legacy encompasses Play, Educational Gifts, the Kindergarten concept, the Four Instincts, and Music & Group Life."}, {"topic": "Friedrich Froebel", "q": "In Froebel's philosophy, what nourishes a child's intellectual, social, and spiritual growth?", "options": ["Strict silence and obedience", "Toys, games, and spontaneous play within a thoughtfully prepared world", "Competitive grading", "Early textbook reading"], "ans": 1, "exp": "Froebel believed the child grows through play, and toys and games nourish intellectual, social, and spiritual growth."}, {"topic": "Friedrich Froebel", "q": "How did Froebel balance freedom and structure in his teaching methods?", "options": ["Total chaos with no adult guidance", "Freedom within a thoughtfully prepared world, encouraging spontaneous activity", "Rigidly scripted lessons every 15 minutes", "Complete isolation from peers"], "ans": 1, "exp": "Froebel advocated 'freedom within a thoughtfully prepared world,' respecting children's freedom and encouraging spontaneous activity."}, {"topic": "Friedrich Froebel", "q": "Which aspect of holistic development did Froebel seek to cultivate alongside intellectual and physical play?", "options": ["Moral wholeness (including religious/spiritual education)", "Financial literacy", "Competitive athletics", "Foreign language translation"], "ans": 0, "exp": "Froebel's teaching methods included cultivating moral wholeness through religious/spiritual education alongside play, songs, and gifts."}, {"topic": "Friedrich Froebel", "q": "Why did Froebel name his institution 'Kindergarten'?", "options": ["Because all classes were held inside botanical greenhouses", "Because children should be nurtured and protected like young plants in a garden", "Because he only taught agricultural science", "Because it was located in a royal park"], "ans": 1, "exp": "Kindergarten literally translates to 'children's garden,' reflecting his belief that children need nurturing care and protection to bloom naturally."}, {"topic": "Friedrich Froebel", "q": "In circle games (learning in a circle), joining hands symbolizes:", "options": ["Physical restraint", "Unity, social interaction, and shared community bonds", "Waiting in line for snacks", "Individual competition"], "ans": 1, "exp": "Joined hands in circle games support social interaction, unity, and warm relationships among children and teachers."}, {"topic": "Friedrich Froebel", "q": "When children explore Froebel's 'educational gifts,' they interact with:", "options": ["Digital tablets", "Natural and man-made materials", "Paper-and-pencil tests", "Plastic battery-operated toys"], "ans": 1, "exp": "Froebel's educational gifts encourage children to explore natural and man-made materials to understand shapes, patterns, and relationships."}, {"topic": "John Dewey", "q": "Which four philosophical pillars underpin John Dewey's educational theory?", "options": ["Pragmatism, Experientialism, Progressivism, and Democracy in Education", "Behaviorism, Conditioning, Reinforcement, and Testing", "Idealism, Absolutism, Authoritarianism, and Memorization", "Essentialism, Perennialism, Tracking, and Discipline"], "ans": 0, "exp": "Dewey's educational philosophy rests on Pragmatism (實用主義), Experientialism (經驗主義), Progressivism (進步主義), and Democracy in Education (民主主義)."}, {"topic": "John Dewey", "q": "What is John Dewey's famous pedagogical slogan regarding how children learn best?", "options": ["Learning by listening (聽中學)", "Learning by doing (做中學)", "Learning by memorizing (背中學)", "Learning by observing silently (看中學)"], "ans": 1, "exp": "Dewey's pragmatist and experiential philosophy is famous for 'Learning by doing' (做中學), where experience solves real-life problems."}, {"topic": "John Dewey", "q": "Which of the following is NOT one of John Dewey's four principles on the Nature of Education?", "options": ["Education is life (教育即生活)", "Education is growth (教育即生長)", "Education is the continuous reconstruction of experience (教育即經驗的不斷重組與改造)", "Education is passive preparation for future exams (教育即考試準備)"], "ans": 3, "exp": "Dewey's four principles are: Education is life, Education is growth, Education is the continuous reconstruction of experience, and School is a miniature society."}, {"topic": "John Dewey", "q": "What does Dewey mean by 'School is a miniature society' (學校即社會)?", "options": ["Schools should replicate adult corporate hierarchies", "The classroom functions as a real community where children practice living and cooperating together", "Children should work factory shifts at school", "Schools should exclude community issues"], "ans": 1, "exp": "Dewey viewed the classroom as a miniature society where children negotiate, share, resolve conflicts, and practice democratic community life."}, {"topic": "John Dewey", "q": "Which preschool activity best illustrates Dewey's principle of 'Education is life'?", "options": ["Completing a worksheet on coin values", "Running a classroom marketplace or restaurant where children negotiate roles, count play money, and write orders", "Memorizing a list of grocery items", "Listening to a lecture about restaurants"], "ans": 1, "exp": "A classroom marketplace integrates math, literacy, negotiation, and conflict resolution into an authentic living experience."}, {"topic": "John Dewey", "q": "According to Dewey's principle 'Education is growth,' how does human development occur?", "options": ["It stops once a child enters primary school", "Personal, social, and intellectual development is continuous, with each stage building conditions for the next", "It is measured solely by standardized test scores", "It occurs in isolated academic subjects"], "ans": 1, "exp": "Dewey viewed growth as continuous evolution through experience rather than reaching a static final goal."}, {"topic": "John Dewey", "q": "Which modern educational practices align with Dewey's 'Education is growth'?", "options": ["Developmentally Appropriate Practice (DAP), Holistic Education, and Formative Assessment", "High-stakes summative ranking", "Rote drill-and-kill worksheets", "Strict age-blind lecturing"], "ans": 0, "exp": "Modern applications of Dewey's 'Education is growth' include Developmentally Appropriate Practice (DAP), Holistic Education, and Formative Assessment."}, {"topic": "John Dewey", "q": "In Dewey's concept of 'Continuous Reconstruction of Experience,' what transforms an experience into new knowledge?", "options": ["Repetition without thought", "Reflection (Experience → Reflection → New Experience)", "Punishment for mistakes", "Copying from a textbook"], "ans": 1, "exp": "Reflection reshapes what we know and changes what we do next (Experience → Reflection → New Experience)."}, {"topic": "John Dewey", "q": "What is the correct sequence of Dewey's five steps of thinking (problem-solving)?", "options": ["Encounter a problematic situation → Define the problem → Propose hypotheses → Experiment → Draw conclusions", "Draw conclusions → Experiment → Define the problem → Propose hypotheses → Encounter a problem", "Propose hypotheses → Memorize facts → Take a test → Experiment → Define the problem", "Define the problem → Draw conclusions → Encounter a problem → Experiment → Propose hypotheses"], "ans": 0, "exp": "Dewey's five steps of reflective thinking are: 1. Encounter a problematic situation, 2. Define the nature of the problem, 3. Propose hypotheses, 4. Experiment, 5. Draw conclusions."}, {"topic": "John Dewey", "q": "When children in the block corner face a tower that keeps collapsing and test wider bases together, they are practicing:", "options": ["Dewey's problem-solving method and collaborative inquiry", "Passive rote learning", "Isolated individual competition", "Rousseau's solitary nature walk"], "ans": 0, "exp": "Testing base sizes to solve a collapsing tower demonstrates Dewey's learning by doing, problem-solving, and cooperative community living."}, {"topic": "John Dewey", "q": "Which of the following is one of Dewey's 'Five Key Points for Learning Through Life'?", "options": ["Education should ignore cultural values", "True education occurs in social situations through interaction with peers and adults", "Children must remain physically passive to concentrate", "Curriculum should be detached from children's instincts"], "ans": 1, "exp": "Dewey's 5 key points state that education should integrate with life, preserve social value, occur in social situations, build on children's instincts/powers, and involve active learning."}, {"topic": "John Dewey", "q": "Caring for classroom plants or pets embodies Dewey's philosophy because:", "options": ["It saves the school money on janitors", "Science, responsibility, and empathy are learned through authentic daily living rather than just pictures in books", "It prepares children for veterinary exams", "It keeps children quiet during transitions"], "ans": 1, "exp": "Feeling damp soil, noticing yellow leaves, and nurturing living things integrates science, empathy, and responsibility into daily life."}, {"topic": "John Dewey", "q": "Under Dewey's principle of 'Democracy in Education,' what is emphasized?", "options": ["Voting on school budgets by four-year-olds", "Equal opportunity to learn and shared participation in a supportive community", "Majority rule over minority rights in the classroom", "Eliminating all teacher guidance"], "ans": 1, "exp": "Democracy in education emphasizes equal opportunity to learn, mutual respect, and shared inquiry within the school community."}, {"topic": "John Dewey", "q": "Which teaching method is directly associated with John Dewey?", "options": ["Project-Based Learning and Problem-Solving Method", "Silent individual memorization", "Didactic lecturing", "Standardized multiple-choice drilling"], "ans": 0, "exp": "Dewey's teaching methods include Learning Through Doing, Real-Life Experiences, Project-Based Learning, and the Problem-Solving Method."}, {"topic": "John Dewey", "q": "How does Kolb's experiential learning cycle reflect Dewey's continuous reconstruction of experience?", "options": ["It ends after a single test", "It moves continuously through experience → reflection → conceptualization → experimentation", "It relies purely on theoretical reading", "It separates reflection from action"], "ans": 1, "exp": "Kolb's cycle (experience → reflection → conceptualization → experimentation) is a modern application of Dewey's continuous reconstruction of experience."}, {"topic": "Regulations & Operation Manual", "q": "What is the main function of the 'Operation Manual for Pre-primary Institutions' (May 2026, Version 4.3)?", "options": ["A textbook for K3 students", "A practical guide explaining legal requirements, daily operation standards, and quality practices", "A parent fundraising brochure", "A list of private tutors in Hong Kong"], "ans": 1, "exp": "The Operation Manual is a practical guide explaining legal requirements, daily operation standards, and quality practices for pre-primary institutions."}, {"topic": "Regulations & Operation Manual", "q": "Which of the following are the three core purposes of Cap. 243 Child Care Services Ordinance?", "options": ["Registration of child care centres, regulation & inspection, and protection of children receiving services", "Setting university admission scores, funding secondary schools, and licensing hospitals", "Designing kindergarten uniforms, publishing textbooks, and organizing school buses", "Certifying primary teachers, managing public libraries, and inspecting restaurants"], "ans": 0, "exp": "Cap. 243 ensures the registration of child care centres, regulation and inspection, and protection of children receiving services."}, {"topic": "Regulations & Operation Manual", "q": "Which of the following is one of the major areas regulated under Cap. 243 Child Care Services Ordinance?", "options": ["Child-to-staff ratios and staff qualifications", "Parents' personal income levels", "Children's weekend extracurricular schedules", "Toy brand sponsorships"], "ans": 0, "exp": "Cap. 243 regulates premises, child-to-staff ratios, staff qualifications, health, fire safety, and records/inspections."}, {"topic": "Regulations & Operation Manual", "q": "How often must fire drills be conducted in pre-primary institutions according to the Safety guidelines in the Operation Manual?", "options": ["Every month", "Every 6 months", "Once every 2 years", "Only when a new principal is appointed"], "ans": 1, "exp": "The Operation Manual specifies conducting fire drills every 6 months alongside evacuation plans, safe furniture, and supervision."}, {"topic": "Regulations & Operation Manual", "q": "Which of the following is NOT one of the 9 overview chapters of the Operation Manual for Pre-primary Institutions?", "options": ["Premises Design & Furniture/Equipment", "Safety, Health & Sanitation", "Nutrition, Curriculum, Staffing & Fees", "University Entrance Examination Prep"], "ans": 3, "exp": "The 9 overview areas are: 1. Premises Design, 2. Furniture & Equipment, 3. Safety, 4. Health, 5. Sanitation, 6. Nutrition, 7. Curriculum, 8. Staffing, 9. Fees."}, {"topic": "Regulations & Operation Manual", "q": "Under 'Health Requirements' in the Operation Manual, pre-primary institutions must maintain:", "options": ["Health checks, health records, illness management, and first aid support", "Surgical operating rooms", "Mandatory daily blood tests", "Private pharmacies"], "ans": 0, "exp": "Health requirements cover regular health checks, accurate health records, illness management procedures, and first aid support."}, {"topic": "Regulations & Operation Manual", "q": "What are the three key steps outlined in the Operation Manual for 'Protecting Children from Maltreatment'?", "options": ["Ignore minor bruises, confront parents aggressively, post online", "Observe warning signs, report concerns, and follow child protection procedures", "Wait six months to see if behavior improves, ask other children, call the media", "Transfer the child to another class without documentation"], "ans": 1, "exp": "Educators must observe warning signs, report concerns promptly, and follow established child protection procedures."}, {"topic": "Regulations & Operation Manual", "q": "Under 'Staffing Requirements' in the Operation Manual, which elements are regulated?", "options": ["Qualifications, registration, staff-child ratios, and ongoing training", "Teachers' marital status and height", "Teachers' political affiliations", "Minimum age of 40 for all teachers"], "ans": 0, "exp": "Staffing requirements cover staff qualifications, registration, mandated staff-child ratios, and ongoing professional training."}, {"topic": "Regulations & Operation Manual", "q": "Which practices are emphasized under 'Health & Hygiene' in the Operation Manual?", "options": ["Handwashing, toilet hygiene, cleaning toys, and disease prevention", "Using harsh industrial bleach on children's hands", "Sharing towels among classmates to build immunity", "Cleaning toys only once a year"], "ans": 0, "exp": "Health and hygiene protocols emphasize regular handwashing, proper toilet hygiene, cleaning/disinfecting toys, and disease prevention."}, {"topic": "Regulations & Operation Manual", "q": "According to the 'Nutrition and Meal Arrangements' guidelines in the Operation Manual, preschool meals should prioritize:", "options": ["Sugary juices and fried snacks for high energy", "Balanced nutrition, food safety, healthy eating habits, and age-appropriate meals", "Skipping snacks to save time", "Identical adult portion sizes"], "ans": 1, "exp": "Meal arrangements must ensure balanced nutrition, food safety, cultivation of healthy eating habits, and age-appropriate meals (with water offered throughout the day)."}, {"topic": "Regulations & Operation Manual", "q": "Why is registration of child care centres under Cap. 243 legally mandatory?", "options": ["To ensure centres comply with safety, staffing, and regulatory standards that protect young children", "To increase tuition fees across Hong Kong", "To restrict parents from visiting centres", "To allow centres to operate without inspections"], "ans": 0, "exp": "Mandatory registration ensures centres comply with safety, staffing, and regulatory requirements for child protection."}, {"topic": "Regulations & Operation Manual", "q": "Which beverage is recommended to be offered throughout the day in a healthy preschool menu?", "options": ["Sweetened fruit punch", "Water", "Caffeinated iced tea", "Carbonated soft drinks"], "ans": 1, "exp": "Water should be offered throughout the day, with milk served alongside appropriate meals/snacks."}, {"topic": "Regulations & Operation Manual", "q": "In addition to fire drills every 6 months, what else is required under 'Safety First' in the Operation Manual?", "options": ["Evacuation plans, safe furniture, and continuous supervision", "Locking all classroom doors from the outside", "Allowing children to use sharp kitchen knives unsupervised", "Removing all fire extinguishers from classrooms"], "ans": 0, "exp": "Safety requirements include fire drills every 6 months, clear evacuation plans, safe furniture, and proper supervision."}, {"topic": "Regulations & Operation Manual", "q": "What does the Operation Manual regulate regarding 'Fees'?", "options": ["Transparent fee collection and compliance with approved fee schedules", "Allowing teachers to collect arbitrary cash tips", "Charging extra fees for water and toilet use", "Hiding tuition increases until mid-term"], "ans": 0, "exp": "Fees are one of the 9 core regulatory chapters in the Operation Manual to protect parents and ensure lawful financial governance."}, {"topic": "Parental & Community Involvement", "q": "According to Epstein (2011), what is the definition of Parental Involvement?", "options": ["Only attending annual graduation ceremonies", "Active participation in children's learning and development at both home and school", "Paying school tuition fees on time", "Teaching primary school curriculum at home"], "ans": 1, "exp": "Epstein (2011) defines parental involvement as active participation in children's learning and development at both home and school."}, {"topic": "Parental & Community Involvement", "q": "Which of the following is an example of 'Home-based parental involvement'?", "options": ["Volunteering at a school sports day", "Attending a parent-teacher conference", "Reading together, educational play, establishing daily routines, and homework support", "Serving on the school management committee"], "ans": 2, "exp": "Home-based involvement includes reading together, educational play, daily routines, and homework support in a familiar environment."}, {"topic": "Parental & Community Involvement", "q": "Which of the following is an example of 'School-based parental involvement'?", "options": ["Bedtime storytelling at home", "Attending parent-teacher meetings, participating in workshops, and volunteering at school events", "Setting a regular dinner schedule at home", "Playing board games in the living room"], "ans": 1, "exp": "School-based involvement encompasses attending parent-teacher meetings, joining workshops, and volunteering at school events."}, {"topic": "Parental & Community Involvement", "q": "How does Gestwicki (2016) define 'Community Involvement' in Early Childhood Education?", "options": ["The cooperation between schools and external organizations that support children's learning and development", "Parents fundraising exclusively for school renovations", "Teachers living in the same apartment building as students", "Replacing classroom teachers with community volunteers"], "ans": 0, "exp": "Gestwicki (2016) defines community involvement as cooperation between schools and external organizations to extend learning beyond classroom and home."}, {"topic": "Parental & Community Involvement", "q": "Which of the following correctly matches a community partner with its contribution to ECE?", "options": ["Public libraries — literacy programmes and storytelling", "Museums — child development medical screenings", "Health services — interactive art exhibitions", "NGOs — issuing kindergarten registration licenses"], "ans": 0, "exp": "Public libraries offer literacy/storytelling; museums offer interactive learning; NGOs/community centres provide family support; health services offer child development screenings."}, {"topic": "Parental & Community Involvement", "q": "According to research (Fan & Chen, 2001; Wilder, 2014), how do children benefit from strong parental and community involvement?", "options": ["Improved academic achievement, language, social skills, and motivation", "Earlier graduation from secondary school", "Higher standardized IQ scores by 50 points", "Less need for sleep"], "ans": 0, "exp": "Research shows children gain improved academic achievement, language development, social skills, and motivation."}, {"topic": "Parental & Community Involvement", "q": "How do teachers benefit from strong home-school partnerships?", "options": ["They no longer need to plan lessons", "Stronger home-school communication and better knowledge of children's backgrounds", "Reduced working hours", "Automatic salary bonuses"], "ans": 1, "exp": "Teachers benefit from stronger home-school communication and deeper understanding of each child's family background and needs."}, {"topic": "Parental & Community Involvement", "q": "How do families benefit when schools, families, and communities work together?", "options": ["Increased parenting confidence and deeper understanding of child development", "Exemption from child care regulations", "Free university tuition for parents", "Less interaction with their children"], "ans": 0, "exp": "Families experience increased parenting confidence, deeper understanding of child development, and access to supportive community resources."}, {"topic": "Parental & Community Involvement", "q": "Which of the following is a major challenge to parental involvement in Hong Kong?", "options": ["Time constraints due to work pressures in dual-income families", "Lack of public transportation in Hong Kong", "Parents having too much free time", "Government bans on parent-teacher meetings"], "ans": 0, "exp": "Many parents in Hong Kong belong to dual-income families facing heavy work pressures and limited availability for school activities or meetings."}, {"topic": "Parental & Community Involvement", "q": "According to Gestwicki (2016), how can cultural and linguistic diversity affect home-school partnerships?", "options": ["It never affects communication", "Differences in language, values, and parenting beliefs can create barriers between families and schools", "It eliminates the need for parent-teacher communication", "It only affects secondary schools"], "ans": 1, "exp": "Differences in language, cultural values, and parenting beliefs can create misunderstandings or barriers between families and schools."}, {"topic": "Parental & Community Involvement", "q": "What is meant by the 'digital divide' as a challenge in parental involvement?", "options": ["Children spending too much time coding", "Unequal access to technology among families limiting effective school-home communication", "Teachers refusing to use telephones", "Schools banning all printed newsletters"], "ans": 1, "exp": "Misaligned expectations and unequal access to technology (the digital divide) can limit effective communication and involvement for some families."}, {"topic": "Parental & Community Involvement", "q": "Which set of strategies is highlighted under 'Parents as Partners' in the Operation Manual / course revision?", "options": ["Daily communication, meetings, newsletters, and volunteering opportunities", "Annual report cards only", "Strict separation of parents from school premises", "Fining parents who miss workshops"], "ans": 0, "exp": "Treating 'Parents as Partners' relies on daily communication, meetings, newsletters, and meaningful volunteering opportunities."}, {"topic": "Parental & Community Involvement", "q": "When misaligned parenting and school expectations occur, what is the best approach for an early childhood educator?", "options": ["Dismiss parents' concerns as outdated", "Engage in respectful, two-way communication to build shared understanding of child development", "Refuse to speak with the family", "Demand that parents sign a strict behavioral contract immediately"], "ans": 1, "exp": "Respectful dialogue, empathy, and sharing developmental knowledge help bridge differing expectations between home and school."}];
+
+let currentQuestions = [];
+let answeredCount = 0;
+let correctCount = 0;
+const letters = ['A', 'B', 'C', 'D'];
+
+function shuffleArray(array) {
+  const arr = [...array];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function startNewQuiz() {
+  answeredCount = 0;
+  correctCount = 0;
+  updateStats();
+  document.getElementById('summaryCard').classList.remove('show');
+
+  // Pick 20 random questions from the 100-question bank
+  const selected = shuffleArray(QUESTION_BANK).slice(0, 20);
+
+  // Also shuffle option order for each question while tracking correct answer
+  currentQuestions = selected.map(item => {
+    const indexedOptions = item.options.map((text, idx) => ({
+      text,
+      isCorrect: idx === item.ans
+    }));
+    const shuffledOptions = shuffleArray(indexedOptions);
+    const newAnsIndex = shuffledOptions.findIndex(o => o.isCorrect);
+    return {
+      topic: item.topic,
+      q: item.q,
+      options: shuffledOptions.map(o => o.text),
+      ans: newAnsIndex,
+      exp: item.exp,
+      userChoice: null
+    };
+  });
+
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderQuiz() {
+  const container = document.getElementById('quizContainer');
+  container.innerHTML = '';
+
+  currentQuestions.forEach((item, qIdx) => {
+    const card = document.createElement('div');
+    card.className = 'question-card';
+    card.id = `card-${qIdx}`;
+
+    let optionsHtml = '';
+    item.options.forEach((optText, oIdx) => {
+      optionsHtml += `
+        <button class="option-btn" id="opt-${qIdx}-${oIdx}" onclick="selectAnswer(${qIdx}, ${oIdx})">
+          <span class="option-letter">${letters[oIdx]}</span>
+          <span>${optText}</span>
+        </button>
+      `;
+    });
+
+    card.innerHTML = `
+      <div class="q-header">
+        <span class="q-num">Question ${qIdx + 1} of 20</span>
+        <span class="q-topic">${item.topic}</span>
+      </div>
+      <div class="q-text">${item.q}</div>
+      <div class="options-list">${optionsHtml}</div>
+      <div class="feedback" id="fb-${qIdx}"></div>
+    `;
+
+    container.appendChild(card);
+  });
+}
+
+function selectAnswer(qIdx, selectedIdx) {
+  const item = currentQuestions[qIdx];
+  if (item.userChoice !== null) return; // Already answered
+
+  item.userChoice = selectedIdx;
+  answeredCount++;
+
+  const isCorrect = selectedIdx === item.ans;
+  if (isCorrect) correctCount++;
+
+  const card = document.getElementById(`card-${qIdx}`);
+  card.classList.add(isCorrect ? 'answered-correct' : 'answered-wrong');
+
+  // Disable all buttons and highlight right/wrong
+  item.options.forEach((_, oIdx) => {
+    const btn = document.getElementById(`opt-${qIdx}-${oIdx}`);
+    btn.disabled = true;
+    if (oIdx === item.ans) {
+      btn.classList.add('correct');
+    } else if (oIdx === selectedIdx && !isCorrect) {
+      btn.classList.add('wrong');
+    }
+  });
+
+  const fb = document.getElementById(`fb-${qIdx}`);
+  fb.classList.add('show', isCorrect ? 'correct' : 'wrong');
+  const correctLetter = letters[item.ans];
+  fb.innerHTML = isCorrect
+    ? `<strong>✓ Correct!</strong> ${item.exp}`
+    : `<strong>✗ Incorrect.</strong> The correct answer is <strong>${correctLetter}</strong>. ${item.exp}`;
+
+  updateStats();
+
+  if (answeredCount === 20) {
+    showSummary();
+  }
+}
+
+function revealAll() {
+  currentQuestions.forEach((item, qIdx) => {
+    if (item.userChoice === null) {
+      item.userChoice = -1;
+      answeredCount++;
+      item.options.forEach((_, oIdx) => {
+        const btn = document.getElementById(`opt-${qIdx}-${oIdx}`);
+        btn.disabled = true;
+        if (oIdx === item.ans) btn.classList.add('correct');
+      });
+      const fb = document.getElementById(`fb-${qIdx}`);
+      fb.classList.add('show', 'correct');
+      fb.innerHTML = `<strong>Answer: ${letters[item.ans]}.</strong> ${item.exp}`;
+    }
+  });
+  updateStats();
+}
+
+function updateStats() {
+  document.getElementById('progressText').textContent = `Answered: ${answeredCount} / 20`;
+  document.getElementById('scoreText').textContent = `Score: ${correctCount}`;
+}
+
+function showSummary() {
+  const pct = Math.round((correctCount / 20) * 100);
+  document.getElementById('finalScoreDisplay').textContent = `${correctCount} / 20 (${pct}%)`;
+  let msg = '';
+  if (pct >= 85) msg = 'Excellent mastery of ECE1001 concepts! Keep it up for the final test.';
+  else if (pct >= 70) msg = 'Great job! Review the explanations above for any missed items and try another round.';
+  else msg = 'Good practice! Review your revision notes and click below to try another random set of 20 questions.';
+  document.getElementById('finalMessage').textContent = msg;
+  const summary = document.getElementById('summaryCard');
+  summary.classList.add('show');
+  summary.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// Initialize on load
+startNewQuiz();
+</script>
+
+</body>
+</html>
