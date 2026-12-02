@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECE2003 Introduction to Assessment for Children's Learning — Practice Quiz</title>
+<style>
+  :root {
+    --primary: #0f766e;
+    --primary-dark: #115e59;
+    --primary-light: #f0fdfa;
+    --success: #16a34a;
+    --success-bg: #f0fdf4;
+    --success-border: #86efac;
+    --danger: #dc2626;
+    --danger-bg: #fef2f2;
+    --danger-border: #fca5a5;
+    --neutral-bg: #f8fafc;
+    --card-bg: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--neutral-bg);
+    color: var(--text-main);
+    line-height: 1.6;
+    padding-bottom: 60px;
+  }
+
+  header {
+    background: linear-gradient(135deg, #134e4a 0%, #0f766e 100%);
+    color: white;
+    padding: 28px 20px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(19, 78, 74, 0.16);
+  }
+
+  header h1 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  header p {
+    font-size: 0.95rem;
+    opacity: 0.92;
+  }
+
+  .sticky-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  }
+
+  .bar-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .stats {
+    display: flex;
+    gap: 14px;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .stat-badge {
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+  }
+
+  .stat-score {
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--success-bg);
+    color: var(--success);
+  }
+
+  .btn-group {
+    display: flex;
+    gap: 10px;
+  }
+
+  button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 8px 16px;
+    transition: all 0.18s ease;
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: white;
+  }
+
+  .btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+  }
+
+  .btn-outline {
+    background: white;
+    color: var(--text-main);
+    border: 1px solid #cbd5e1;
+  }
+
+  .btn-outline:hover {
+    background: #f1f5f9;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 26px auto;
+    padding: 0 16px;
+  }
+
+  .info-banner {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #92400e;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    margin-bottom: 22px;
+  }
+
+  .question-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    transition: border-color 0.2s;
+  }
+
+  .question-card.answered-correct {
+    border-left: 5px solid var(--success);
+  }
+
+  .question-card.answered-wrong {
+    border-left: 5px solid var(--danger);
+  }
+
+  .q-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 10px;
+  }
+
+  .q-num {
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .q-topic {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: #f1f5f9;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  .q-text {
+    font-size: 1.06rem;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 16px;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option-btn {
+    display: flex;
+    align-items: flex-start;
+    text-align: left;
+    width: 100%;
+    padding: 12px 15px;
+    background: #f8fafc;
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    font-size: 0.96rem;
+    font-weight: 400;
+    color: var(--text-main);
+    transition: all 0.15s ease;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    background: var(--primary-light);
+    border-color: #5eead4;
+  }
+
+  .option-btn:disabled {
+    cursor: default;
+  }
+
+  .option-letter {
+    font-weight: 700;
+    margin-right: 12px;
+    min-width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #334155;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.82rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .option-btn.correct {
+    background: var(--success-bg);
+    border-color: var(--success);
+    color: #14532d;
+    font-weight: 600;
+  }
+
+  .option-btn.correct .option-letter {
+    background: var(--success);
+    color: white;
+  }
+
+  .option-btn.wrong {
+    background: var(--danger-bg);
+    border-color: var(--danger);
+    color: #7f1d1d;
+  }
+
+  .option-btn.wrong .option-letter {
+    background: var(--danger);
+    color: white;
+  }
+
+  .feedback {
+    margin-top: 14px;
+    padding: 12px 15px;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    display: none;
+  }
+
+  .feedback.show {
+    display: block;
+    animation: fadeIn 0.2s ease-in;
+  }
+
+  .feedback.correct {
+    background: var(--success-bg);
+    border: 1px solid var(--success-border);
+    color: #166534;
+  }
+
+  .feedback.wrong {
+    background: var(--danger-bg);
+    border: 1px solid var(--danger-border);
+    color: #991b1b;
+  }
+
+  .summary-card {
+    background: white;
+    border: 2px solid var(--primary);
+    border-radius: 14px;
+    padding: 28px;
+    text-align: center;
+    margin-top: 30px;
+    display: none;
+    box-shadow: 0 8px 24px rgba(15, 118, 110, 0.12);
+  }
+
+  .summary-card.show {
+    display: block;
+  }
+
+  .summary-score {
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin: 10px 0;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.32rem; }
+    .question-card { padding: 18px 16px; }
+    .bar-inner { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>ECE2003: Introduction to Assessment for Children's Learning</h1>
+  <p>Final Test Self-Practice Quiz • 20 Random Questions per Attempt (100-Question Bank)</p>
+</header>
+
+<div class="sticky-bar">
+  <div class="bar-inner">
+    <div class="stats">
+      <span class="stat-badge" id="progressText">Answered: 0 / 20</span>
+      <span class="stat-score" id="scoreText">Score: 0</span>
+    </div>
+    <div class="btn-group">
+      <button class="btn-outline" onclick="revealAll()">Show All Answers</button>
+      <button class="btn-primary" onclick="startNewQuiz()">↻ New 20 Random Questions</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="info-banner">
+    💡 <strong>How to practice:</strong> Click any option to check your answer immediately and see an explanation. Click <em>"New 20 Random Questions"</em> anytime for a fresh 20-question set!
+  </div>
+
+  <div id="quizContainer"></div>
+
+  <div class="summary-card" id="summaryCard">
+    <h2>🎉 Practice Round Complete!</h2>
+    <div class="summary-score" id="finalScoreDisplay">0 / 20 (0%)</div>
+    <p id="finalMessage" style="color: #475569; margin-bottom: 18px;"></p>
+    <button class="btn-primary" style="padding: 12px 24px; font-size: 1rem;" onclick="startNewQuiz()">Start Another 20-Question Set</button>
+  </div>
+</div>
+
+<script>
+const QUESTION_BANK = [{"topic": "Purpose of Assessment", "q": "Which of the following is a primary reason for gathering assessment information on young children?", "options": ["To decide what to teach or how to modify instruction or intervention", "To rank preschoolers for university admissions", "To replace daily classroom play with written tests", "To reduce communication between teachers and families"], "ans": 0, "exp": "Gathering assessment information helps teachers decide what to teach, modify instruction/intervention, report progress to parents, identify developmental concerns or special needs eligibility, and maintain accountability."}, {"topic": "Purpose of Assessment", "q": "According to the Curriculum Development Council (2017), how does assessment help teachers?", "options": ["Understand children's learning progress and physical/psychological development", "Identify learner diversity to provide appropriate care", "Review the effectiveness of learning activities for timely adjustments", "All of the above"], "ans": 3, "exp": "CDC (2017) states that by assessment, teachers can understand progress/development, identify learner diversity, inform parents for home-school cooperation, and review/adjust teaching content and strategies."}, {"topic": "Purpose of Assessment", "q": "According to the Curriculum Development Council (2017), how do children benefit directly from assessment?", "options": ["They memorize standardized test answers early", "They understand their own learning performance, know their strengths, and reflect with adult encouragement", "They compare their grades publicly on a classroom leaderboard", "They skip areas of development they find difficult"], "ans": 1, "exp": "By assessment, children can understand their performance, be willing to take advice, know their strengths and directions for improvement, and reflect with teacher/parent encouragement."}, {"topic": "Purpose of Assessment", "q": "According to the Curriculum Development Council (2017), how does assessment support parents?", "options": ["By helping them establish reasonable expectations and align with the school's pedagogical approach", "By shifting all teaching responsibilities onto parents at home", "By ranking their child against every classmate", "By eliminating the need for parent-teacher meetings"], "ans": 0, "exp": "Assessment helps parents understand their child's school performance, deepen understanding of child growth, set reasonable expectations, and align with the school's pedagogical approach."}, {"topic": "Purpose of Assessment", "q": "Which four broad purposes of assessment are highlighted in early childhood education?", "options": ["Monitor development, guide planning/decision making, identify children for special services, and report/communicate with others", "Grade, rank, retain, and punish students", "Compare schools, cut budgets, advertise, and select class leaders", "Memorize facts, pass exams, test IQ, and label learners"], "ans": 0, "exp": "The four overarching purposes of assessment are: monitoring children's development, guiding planning and decision making, identifying children who might benefit from special services, and reporting/communicating with others."}, {"topic": "Purpose of Assessment", "q": "When a teacher notices a concern about the developmental progress of an individual child or group, assessment is used to:", "options": ["Ignore the concern until primary school", "Gather systematic evidence to determine appropriate support, intervention, or referral for special needs", "Remove the child from play activities immediately", "Blame the family's parenting style"], "ans": 1, "exp": "Assessment provides objective evidence when developmental concerns arise, guiding targeted intervention or determining eligibility for special needs services."}, {"topic": "Purpose of Assessment", "q": "Why is assessment important for accountability in early childhood programmes?", "options": ["It demonstrates program effectiveness and compliance to the programme or legislative body", "It proves that teachers never need professional development", "It replaces all health and safety inspections", "It guarantees every child gets identical test scores"], "ans": 0, "exp": "Assessment data helps programmes demonstrate accountability to governing bodies, funders, and legislative authorities."}, {"topic": "Purpose of Assessment", "q": "In ECE2003, which of the following is NOT listed as one of the four ways teachers use assessment (CDC, 2017)?", "options": ["Identify learner diversity so as to provide appropriate care", "Keep parents informed to promote home-school co-operation", "Select the top 10% of children for gifted streaming", "Review the effectiveness of learning activities for timely adjustments"], "ans": 2, "exp": "CDC (2017) emphasizes understanding progress, identifying diversity for appropriate care, informing parents, and adjusting teaching—never competitive streaming."}, {"topic": "Formative vs. Summative", "q": "Which term describes an ongoing, daily process of monitoring a child's learning throughout the year to guide instruction?", "options": ["Formative Assessment (進展性/形成性評估)", "Summative Assessment (總結性評估)", "Norm-referenced Standardized Testing", "High-stakes Entrance Screening"], "ans": 0, "exp": "Formative assessment is an ongoing process throughout the year that provides feedback to child and teacher to adjust instruction and support learning."}, {"topic": "Formative vs. Summative", "q": "Which phrase best characterizes Formative Assessment versus Summative Assessment?", "options": ["Formative = Assessment FOR Growth; Summative = Assessment OF Learning", "Formative = Assessment OF Learning; Summative = Assessment FOR Growth", "Formative = End-of-term exams; Summative = Daily observations", "Formative = Norm-referenced; Summative = Play-based"], "ans": 0, "exp": "Formative assessment is 'Assessment FOR Growth' (ongoing, daily observations/feedback guiding instruction), whereas Summative assessment is 'Assessment OF Learning' (end of term, measuring outcomes)."}, {"topic": "Formative vs. Summative", "q": "After children practice a skill, a teacher uses informal observations and checklists to see who has mastered the objective and who needs differentiated support. This is an example of:", "options": ["Formative assessment", "Summative grading", "Norm-referenced intelligence testing", "Programme accreditation"], "ans": 0, "exp": "Evaluating mastery during learning to adjust instruction and provide differentiated learning experiences is a core function of formative assessment."}, {"topic": "Formative vs. Summative", "q": "Which of the following is most typical of Summative Assessment?", "options": ["End-of-term evaluations and summary checklists that measure overall learning outcomes", "Spontaneous questioning during block play to extend a child's thinking", "Daily anecdotal jottings used to plan tomorrow's learning center", "Giving immediate verbal encouragement while a child practices buttoning"], "ans": 0, "exp": "Summative assessment takes place at the end of a term or unit to evaluate overall learning outcomes."}, {"topic": "Formative vs. Summative", "q": "Who receives feedback from formative assessment in an early childhood classroom?", "options": ["Both the child and the teacher", "Only external government auditors", "Only the school principal", "Neither the child nor the teacher until graduation"], "ans": 0, "exp": "Formative assessment is designed to provide feedback to both the child and the teacher about progress and where to focus efforts."}, {"topic": "Formative vs. Summative", "q": "Why does formative evaluation take place frequently in individual classrooms?", "options": ["Because students move continuously through specific curriculum objectives and need timely support", "Because teachers are required to submit daily exam scores", "To determine which children should be expelled", "To replace parent-teacher conferences"], "ans": 0, "exp": "Frequent formative assessment allows teachers to monitor progress as children move through curriculum objectives and adjust teaching promptly."}, {"topic": "Types of Assessment", "q": "According to Popham (2014, p. 326), what defines a Standardized Test?", "options": ["A test administered, scored, and interpreted in a standard, predetermined manner to yield norm-referenced or criterion-referenced inferences", "An informal play observation conducted differently by each teacher", "A child's self-selected art portfolio", "A casual conversation with parents at drop-off"], "ans": 0, "exp": "Popham (2014) defines a standardized test as one administered, scored, and interpreted in a standard, predetermined manner."}, {"topic": "Types of Assessment", "q": "How does a Norm-Referenced Test interpret a child's performance?", "options": ["By comparing the child's score to the performance of thousands of other children of similar age/characteristics", "By checking whether the child met a classroom teacher's personal checklist", "By comparing the child's drawing today to their drawing last month", "Without any predetermined scoring rules"], "ans": 0, "exp": "Norm-referenced tests are administered to large samples to establish age 'norms' and interpret a child's performance relative to peers with similar characteristics."}, {"topic": "Types of Assessment", "q": "Which of the following are examples of Norm-Referenced Tests?", "options": ["Achievement tests, readiness tests, developmental screenings, diagnostic tests, and intelligence tests", "Anecdotal records and running records", "Child self-reflection webs and flowcharts", "Classroom dramatic play observations"], "ans": 0, "exp": "Achievement, readiness, developmental screening, diagnostic, and intelligence tests are classic examples of norm-referenced tests."}, {"topic": "Types of Assessment", "q": "How does a Criterion-Referenced Instrument differ from a Norm-Referenced Test?", "options": ["It compares a child's performance to a predetermined expectation/skill list by age level rather than ranking against peers, and does not yield a standard score", "It ranks children on a bell curve against national averages", "It has no clear administration or interpretation procedures", "It is only used to measure adult IQ"], "ans": 0, "exp": "Criterion-referenced instruments measure whether a child has obtained specific skills/behaviors against predetermined expectations; they are not normed and do not produce a standard score."}, {"topic": "Types of Assessment", "q": "Which of the following is an advantage of Standardized Testing?", "options": ["Provides objective data, consistency across assessors, comparison with norms, and early identification of concerns", "Captures the complete picture of a child's social-emotional life", "Eliminates all cultural and linguistic bias", "Never depends on testing conditions"], "ans": 0, "exp": "Standardized tests offer objective data, consistency across assessors, norm comparisons, early concern identification, and utility for research and policy."}, {"topic": "Types of Assessment", "q": "Which of the following is a recognized limitation of Standardized Testing in early childhood?", "options": ["It provides a snapshot rather than a complete picture and may carry cultural and linguistic bias", "It is too flexible and subjective across examiners", "It cannot be used for research or policy decisions", "It overemphasizes social-emotional creativity"], "ans": 0, "exp": "Limitations include offering only a snapshot, cultural/linguistic bias, sensitivity to testing conditions, limited emphasis on social-emotional learning, and potentially underestimating children's abilities."}, {"topic": "Types of Assessment", "q": "Why might standardized testing underestimate a young child's true abilities?", "options": ["Performance depends heavily on unfamiliar testing conditions, anxiety, or language barriers", "Young children perform better in formal exam halls than during play", "Standardized tests allow children too much choice", "Standardized tests are always conducted at home"], "ans": 0, "exp": "Unfamiliar settings, rigid testing conditions, and cultural/linguistic factors can cause standardized tests to underestimate what young children actually know and can do."}, {"topic": "Types of Assessment", "q": "According to Gayle (2015, p. 124), Authentic Assessment is best described as:", "options": ["An ongoing assessment woven into everyday curriculum and routines, like play, that reflects real-life learning and builds upon children's unique strengths", "A one-time standardized multiple-choice exam at the end of K3", "Testing children in an isolated clinical laboratory", "A static measure that ignores classroom context"], "ans": 0, "exp": "Authentic assessment (Gayle, 2015) is dynamic, ongoing, woven into everyday routines like play, and builds upon children's unique strengths."}, {"topic": "Types of Assessment", "q": "Why is Play-Based Assessment considered an effective informal assessment method in preschool?", "options": ["Play is young children's natural means of interacting with the world, allowing them to demonstrate skills and knowledge in a comfortable setting", "Play-based assessment requires no observation or planning from the teacher", "Children never show social or cognitive skills during play", "It produces a single IQ number"], "ans": 0, "exp": "Because play is children's natural medium, observing play reveals authentic cognitive, social, emotional, and physical abilities in a comfortable setting."}, {"topic": "Types of Assessment", "q": "To guide individualized instruction, what three things does a teacher aim to determine during Play-Based Assessment?", "options": ["What the child does well/has mastered, what the child can do with some help, and what the child does not do even with help", "How fast the child runs, how loud they speak, and how neat their uniform is", "Which child wins games, which child loses, and who finishes first", "Only the child's weaknesses and deficits"], "ans": 0, "exp": "Play-based assessment identifies: (1) mastered skills, (2) emerging skills achievable with scaffolding/help (ZPD), and (3) skills not yet demonstrated even with help."}, {"topic": "Types of Assessment", "q": "In Play-Based Assessment in action, how can teachers observe children?", "options": ["Observing how a child plays alone, with peers, or with family/caregivers in either free play or special games", "Only when the child is sitting silently at a desk", "Only through one-way mirrors in a hospital", "By prohibiting children from speaking during play"], "ans": 0, "exp": "Play-based assessment includes observing solitary play, peer play, and interactions with familiar caregivers across free play and structured play situations."}, {"topic": "Types of Assessment", "q": "Which statement about Criterion-Referenced Instruments is TRUE?", "options": ["They contain a list of developmental or academic skills for a teacher to observe whether the child has obtained the concept, skill, disposition, or attitude", "They are normed on thousands of children to calculate percentile ranks", "They yield a standardized IQ score", "They do not follow clear administration procedures"], "ans": 0, "exp": "Criterion-referenced instruments use clear procedures and a list of skills/behaviors to check whether a child has attained specific concepts, skills, or dispositions."}, {"topic": "Types of Assessment", "q": "Which characteristic belongs to Authentic Assessment rather than Standardized Testing?", "options": ["Dynamic and woven into everyday routines", "Administered in a uniform, predetermined script", "Produces national percentile norms", "Conducted outside the normal classroom environment"], "ans": 0, "exp": "Authentic assessment is dynamic, embedded in daily routines/play, and highlights children's unique strengths."}, {"topic": "Types of Assessment", "q": "When psychologists use toys and specific play situations to record behavior using standardized instruments, this represents:", "options": ["Structured play-based assessment", "Unplanned anecdotal journaling", "Summative written testing", "Parent self-reporting"], "ans": 0, "exp": "Using toys and specific play situations with standardized instruments is one established form of play-based assessment."}, {"topic": "Types of Assessment", "q": "Which developmental domains can be observed through Play-Based Assessment?", "options": ["Multiple domains including cognitive, physical, social-emotional, and language development", "Strictly fine motor skills only", "Strictly mathematical memorization only", "None, because play is purely recreational"], "ans": 0, "exp": "Play-based assessment can be used across different developmental domains as children integrate thinking, movement, language, and social interaction."}, {"topic": "Types of Assessment", "q": "A teacher compares 4-year-old Leo's block-building and cutting skills against a developmental checklist of expected milestones for 4-year-olds (without calculating a standard norm score). What type of instrument is this?", "options": ["Criterion-referenced instrument", "Norm-referenced intelligence test", "Time-sampling frequency tally", "ABC antecedent log"], "ans": 0, "exp": "Comparing a child's skills against predetermined age-level expectations without norming or standard scores describes a criterion-referenced instrument."}, {"topic": "Types of Assessment", "q": "Why is 'Limited emphasis on social-emotional learning' considered a drawback of standardized testing?", "options": ["Social-emotional competence is crucial in early childhood but poorly captured by standardized paper/task tests", "Social-emotional skills are unimportant before age 8", "Standardized tests only measure emotional intelligence", "Teachers are forbidden from observing emotions"], "ans": 0, "exp": "Standardized tests focus narrowly on cognitive/academic items and miss rich social-emotional competencies shown in daily interactions."}, {"topic": "Types of Assessment", "q": "Which of the following best summarizes the value of Authentic Assessment?", "options": ["It turns everyday classroom life into meaningful evidence of what a child can do in real contexts", "It ranks children from best to worst every Friday", "It requires expensive commercial test kits", "It replaces teacher reflection"], "ans": 0, "exp": "Authentic assessment captures real-life learning and development within daily curriculum routines."}, {"topic": "Documentation & Portfolios", "q": "Which of the following is NOT one of the five main objectives of documenting children's learning?", "options": ["Assessing children's learning", "Revisiting children's learning & communicating with families", "Ensuring informed and reflective teaching & advocating for play-based learning", "Publicly shaming children who make mistakes"], "ans": 3, "exp": "The 5 objectives of documentation are: (1) Assessing children's learning, (2) Revisiting children's learning, (3) Communicating with families, (4) Ensuring informed and reflective teaching, and (5) Advocating for DAP play-based learning."}, {"topic": "Documentation & Portfolios", "q": "Which category of documentation includes teacher journals, meeting notes, co-created stories, and newsletters?", "options": ["Narratives", "Checklists", "Standardized test scores", "Time-sampling tallies"], "ans": 0, "exp": "Narratives include teacher journals, meeting notes, co-created stories, and newsletters."}, {"topic": "Documentation & Portfolios", "q": "Conversation records, lists, webs, graphs, and flowcharts created with/by children fall under which type of documentation?", "options": ["Child Self-Reflections", "Standardized Diagnostics", "Medical Health Records", "Rating Scales"], "ans": 0, "exp": "Child self-reflections include conversation records, lists, webs, graphs, and flowcharts."}, {"topic": "Documentation & Portfolios", "q": "Constructions, performances, creative art, and language samples are examples of which documentation type?", "options": ["Results of Work and Play", "Norm-referenced Readiness Tests", "Time Sampling", "Administrative Fee Logs"], "ans": 0, "exp": "Results of work and play encompass physical constructions, performances, creative artwork, and language samples."}, {"topic": "Documentation & Portfolios", "q": "What is a Portfolio in early childhood assessment?", "options": ["A systematic collection of observations, reports, photos, media, work samples, and art that shows interests, progress, and achievement over time", "A folder containing only a child's worst test papers", "A teacher's private salary and attendance binder", "A single end-of-year report card"], "ans": 0, "exp": "A portfolio is a systematic, longitudinal collection combining observations, reports, photos, media, work samples, and art to reveal patterns of learning."}, {"topic": "Documentation & Portfolios", "q": "Why should a child's portfolio include BOTH teacher-selected and child-selected products?", "options": ["To build the child's sense of ownership, self-reflection, and motivation", "Because teachers do not have time to choose all the items", "To make the folder heavier for parent conferences", "To hide areas where the child needs help"], "ans": 0, "exp": "Including child-selected products alongside teacher-selected work builds children's ownership, pride, and motivation."}, {"topic": "Documentation & Portfolios", "q": "What kind of work should be included in a portfolio to accurately reveal patterns of learning?", "options": ["Typical work collected over time rather than only isolated perfection", "Only work completed entirely by the teacher", "Only standardized multiple-choice bubbles", "Work copied from older siblings"], "ans": 0, "exp": "Portfolios represent typical work across time to reveal genuine patterns of growth and learning."}, {"topic": "Documentation & Portfolios", "q": "How does documentation support 'Advocating for Developmentally Appropriate, Play-Based Learning'?", "options": ["It turns everyday play moments into visible evidence of deep learning for parents, administrators, and the community", "It proves that worksheets are superior to play", "It eliminates the need for toys in the classroom", "It restricts parents from viewing classroom activities"], "ans": 0, "exp": "Documentation makes children's thinking and learning visible, providing concrete evidence of the value of play-based learning."}, {"topic": "Documentation & Portfolios", "q": "How does keeping documentation records help teachers collaborate with specialists?", "options": ["It provides an ongoing, evidence-based record of behaviors and progress to share with families and specialists", "It replaces all specialist assessments completely", "It allows teachers to diagnose medical conditions independently", "It avoids the need for parental consent"], "ans": 0, "exp": "Systematic documentation provides longitudinal evidence to explain teaching decisions and collaborate effectively with families and specialists."}, {"topic": "Documentation & Portfolios", "q": "In the documentation cycle (Story → Exploration → Documentation → Sharing Session), what happens during the Sharing Session?", "options": ["Children reflect on and share their learning with peers and adults", "Teachers grade children silently without discussion", "All artwork is thrown away", "Parents take a written exam"], "ans": 0, "exp": "During sharing sessions, children revisit, reflect upon, and articulate their learning experiences."}, {"topic": "Documentation & Portfolios", "q": "Anecdotal notes, checklists, and disposition indicators belong to which documentation category?", "options": ["Observations", "Narratives", "Results of Work and Play", "Summative Exams"], "ans": 0, "exp": "Anecdotal notes, checklists, and disposition indicators are classified under Observations."}, {"topic": "Documentation & Portfolios", "q": "Which statement best captures the essence of documentation in ECE?", "options": ["Documentation turns everyday moments into evidence for reflection, partnership, and advocacy", "Documentation is purely bureaucratic paperwork required once a year", "Documentation should only record misbehavior", "Documentation is meant to be kept secret from children"], "ans": 0, "exp": "Documentation transforms everyday classroom moments into concrete evidence for teacher reflection, family partnership, and educational advocacy."}, {"topic": "Observation Process & Objectivity", "q": "What are the three core aspects of the professional observation process in correct sequence?", "options": ["Objective Description → Interpretation → Evaluation", "Evaluation → Interpretation → Objective Description", "Interpretation → Evaluation → Objective Description", "Guessing → Labeling → Grading"], "ans": 0, "exp": "Professional observation moves from (1) Objective Description (facts seen/heard) to (2) Interpretation (possible meanings/causes) to (3) Evaluation (cautious evidence-based judgment)."}, {"topic": "Observation Process & Objectivity", "q": "Which of the following best defines 'Objective Description' in child observation?", "options": ["Precise, complete recording of exactly what is seen and heard in real time without interpretation or judgment", "Summarizing what the teacher thinks the child is feeling", "Writing a judgment about whether the child is 'good' or 'bad'", "Recording behaviors from memory two weeks later"], "ans": 0, "exp": "Objective description uses factual, specific language, measurements, and direct quotes to record exactly what is seen and heard without bias."}, {"topic": "Observation Process & Objectivity", "q": "What is 'Interpretation' in the observation process?", "options": ["Proposing possible meanings, reasons, or causes for observed behavior while considering developmental norms and avoiding premature conclusions", "Recording only direct quotes without ever thinking about meaning", "Giving a final pass/fail grade", "Inventing behaviors that did not happen"], "ans": 0, "exp": "Interpretation explores multiple possible meanings or causes in light of context and development while avoiding premature conclusions."}, {"topic": "Observation Process & Objectivity", "q": "What is 'Evaluation' in the observation process?", "options": ["A cautious judgment or value placement based on objective description and thoughtful interpretation to inform planning and communication", "An impulsive opinion made before observing the child", "A raw tally of seconds without analysis", "A list of subjective adjectives like 'lazy' or 'naughty'"], "ans": 0, "exp": "Evaluation is a cautious, evidence-based judgment drawing on description and interpretation to guide curriculum planning and family communication."}, {"topic": "Observation Process & Objectivity", "q": "Read this statement: 'Tommy picks up a large block and places it on the tower. It falls. He sits down and says, \"I can't do it.\"' Which aspect of observation is this?", "options": ["Objective Description", "Interpretation", "Evaluation", "Error of Commission"], "ans": 0, "exp": "This records exact observable actions and a direct quote without guessing motives or judging ability—making it an Objective Description."}, {"topic": "Observation Process & Objectivity", "q": "Read this statement about Tommy: 'Is he demonstrating early problem-solving skills through trial and error, or experiencing temporary frustration?' Which aspect of observation is this?", "options": ["Interpretation", "Objective Description", "Error of Transmission", "Summative Evaluation"], "ans": 0, "exp": "Posing tentative explanations or possible meanings for Tommy's actions represents Interpretation."}, {"topic": "Observation Process & Objectivity", "q": "Which of the following phrases should be AVOIDED in objective observation records?", "options": ["'The child loves...', 'It seems like...', 'She is bad at...'", "'I saw him...', 'She said...', 'He spent five minutes...'", "'Tommy handed two puzzle pieces to Jamie'", "'Peter said, \"No, I don't want to ride a bicycle.\"'"], "ans": 0, "exp": "Words like 'loves,' 'enjoys,' 'seems like,' 'appears,' 'I thought,' or 'bad at' introduce subjective assumptions and value judgments."}, {"topic": "Observation Process & Objectivity", "q": "Which of the following is an example of objective, observable language?", "options": ["'She moved toward the easel and picked up a red brush'", "'She felt angry at her classmates'", "'He loves playing with blocks more than anything'", "'This puzzle is too difficult for him'"], "ans": 0, "exp": "'She moved toward the easel and picked up a red brush' describes concrete actions visible to any observer."}, {"topic": "Observation Process & Objectivity", "q": "What is the observation error of 'Omission'?", "options": ["Leaving out necessary information, key details, context, or behaviors, creating an incomplete picture", "Adding assumptions or inferences as if they were observed facts", "Recording behaviors out of chronological sequence", "Using direct quotes from the child"], "ans": 0, "exp": "Omission occurs when key details, context, or behaviors are left out of the record."}, {"topic": "Observation Process & Objectivity", "q": "What is the observation error of 'Commission'?", "options": ["Adding information that was not actually observed (recording assumptions or inferences as facts)", "Forgetting to write down the date and time", "Recording events in reverse order", "Standing quietly apart from the children"], "ans": 0, "exp": "Commission occurs when an observer adds unverified assumptions, feelings, or inferences as though they were directly observed facts."}, {"topic": "Observation Process & Objectivity", "q": "What is the observation error of 'Transmission'?", "options": ["Recording behaviors out of sequence, distorting the actual order of events", "Leaving out the antecedent event", "Writing 'the child felt jealous'", "Using a checklist during outdoor play"], "ans": 0, "exp": "Transmission happens when the chronological order of events is distorted, misrepresenting what actually occurred."}, {"topic": "Observation Process & Objectivity", "q": "A teacher writes: 'Leo cried because he was jealous of Mia's toy,' even though Leo never mentioned jealousy. Which observation error did the teacher commit?", "options": ["Commission", "Omission", "Transmission", "Time sampling"], "ans": 0, "exp": "Assuming 'because he was jealous' adds unobservable internal motives as fact, which is an error of Commission."}, {"topic": "Observation Process & Objectivity", "q": "A teacher records that 'Sam hit Ben,' leaving out that Ben had just snatched Sam's snack seconds earlier. Which observation error is this?", "options": ["Omission", "Commission", "Transmission", "Rating scale bias"], "ans": 0, "exp": "Leaving out essential antecedent context creates an incomplete picture, which is an error of Omission."}, {"topic": "Observation Process & Objectivity", "q": "To observe without disrupting children's play and maintain objectivity, an observer should:", "options": ["Become familiar to children beforehand, remain an observer rather than joining the activity, and protect confidentiality", "Constantly interrupt play to ask children why they are doing things", "Post children's full names and behavioral notes on a public hallway board", "Join the game as a main player while trying to write notes"], "ans": 0, "exp": "Observers should become familiar to children first, stay apart from active play to remain objective, and protect confidentiality by omitting identifying details."}, {"topic": "Observation Process & Objectivity", "q": "Why should an observer avoid being an active participant in the activity while recording?", "options": ["It is much more difficult to remain an objective observer and capture accurate details while actively participating", "Children are not allowed to talk to teachers", "Active participation is illegal under Hong Kong law", "Observers must always hide behind curtains"], "ans": 0, "exp": "Being an active participant divides attention and alters children's natural behavior, making objective recording difficult."}, {"topic": "Observation Process & Objectivity", "q": "In the case of Tommy running in circles laughing and screaming 'You can't catch me' while holding toy animals, why is it important to generate multiple interpretations?", "options": ["Because running and laughing could indicate joyful enthusiasm, burning extra energy, or needing redirection—avoiding premature negative labeling", "Because teachers should always assume the worst possible behavior", "Because only one interpretation is ever allowed in ECE", "To avoid writing down the actual facts"], "ans": 0, "exp": "Generating multiple plausible interpretations prevents premature conclusions and observer bias."}, {"topic": "Observation Methods", "q": "According to Beaty (2014, p. 28), what is an Anecdotal Record?", "options": ["A brief, concise, nonjudgmental narrative describing a specific incident of child behavior that is significant to the observer", "A continuous minute-by-minute log of every single action across an entire morning", "A quantitative tally of how many times a child visits the block corner every 30 seconds", "A standardized IQ score sheet"], "ans": 0, "exp": "An anecdotal record is a short, factual, nonjudgmental narrative written after a specific incident occurs, capturing who, what, where, when, and how."}, {"topic": "Observation Methods", "q": "In an Anecdotal Record, where should the observer place possible reasons or interpretations for the child's behavior?", "options": ["Separate in the 'Commentary' section, keeping the main incident description strictly factual", "Mixed randomly into every sentence of the observation", "In the title of the document", "Nowhere; teachers should never reflect on anecdotal records"], "ans": 0, "exp": "Reasons or interpretations for the child's behavior are kept separate in the Commentary part of the anecdotal record."}, {"topic": "Observation Methods", "q": "What is a Running Record (Beaty, 2014, p. 30)?", "options": ["A continuous, detailed, sequential narrative of everything that occurs to a child, recorded in the present tense as it happens", "A brief summary written at the end of the week about one selected event", "A yes/no checklist of motor milestones", "A 1-to-5 rating scale of social skills"], "ans": 0, "exp": "A running record captures all behavior sequentially in real time (present tense) over a specified period, recording exact actions and quotes."}, {"topic": "Observation Methods", "q": "What are the three key differences between a Running Record and an Anecdotal Record?", "options": ["Breadth (all behavior vs. selected incidents), Timing (written as it occurs vs. after the event), and Shorthand (short/abbreviated sentences vs. complete sentences)", "Running records are always quantitative numbers; anecdotal records are always drawings", "Running records are filled out by parents; anecdotal records are filled out by children", "There is no difference between the two methods"], "ans": 0, "exp": "Running records capture all behavior in real time using short/abbreviated notes, whereas anecdotal records focus on selected incidents written afterward in complete sentences."}, {"topic": "Observation Methods", "q": "Which tense is typically used when writing a Running Record as behavior unfolds?", "options": ["Present tense (e.g., 'Mia places two long blocks side by side')", "Future tense (e.g., 'Mia will place blocks')", "Passive conditional tense", "Past perfect tense only"], "ans": 0, "exp": "Running records are recorded live in the present tense to capture exact actions and words as they happen."}, {"topic": "Observation Methods", "q": "What is Event Sampling (事件取樣法)?", "options": ["An observation method where the observer pre-selects a specific target behavior/event and waits to record whenever that event occurs", "Recording whatever a child is doing every 30 seconds regardless of behavior", "Testing every child on alphabet flashcards", "Counting how many toys are on the shelf"], "ans": 0, "exp": "In event sampling, the observer pre-selects specific target behaviors (often infrequent or happening at unpredictable times) and records each occurrence."}, {"topic": "Observation Methods", "q": "When is Event Sampling particularly useful in an ECE setting?", "options": ["When investigating cause-and-effect patterns around challenging or infrequent behaviors (such as hitting or grabbing toys)", "When measuring how many minutes a child spends in each learning corner", "When assessing a child's vocabulary size compared to national norms", "When checking if a child can hop on one foot"], "ans": 0, "exp": "Event sampling traces what surrounds a specific target behavior (cause and effect) without guessing, making it ideal for investigating challenging or infrequent behaviors."}, {"topic": "Observation Methods", "q": "What do the letters A, B, and C stand for in ABC Narrative Event Sampling?", "options": ["Antecedent (what happened before), Behaviour (what the child did), Consequence (what happened after)", "Assessment, Baseline, Curriculum", "Attention, Balance, Cooperation", "Age, Background, Context"], "ans": 0, "exp": "ABC analysis examines behavior in sequence: Antecedent (before), Behaviour (the action), and Consequence (what followed)."}, {"topic": "Observation Methods", "q": "In the scenario: 'Peter's peer told him he didn't want to play hide-and-seek. Peter started yelling and crying. Peter self-calmed and his peers came back to build blocks with him.' What is the ANTECEDENT?", "options": ["His peer told him he didn't want to play hide-and-seek with him", "Peter started yelling and crying", "Peter self-calmed", "His peers came back to build blocks with him"], "ans": 0, "exp": "The antecedent is what happened immediately before the target behavior: his peer declining to play hide-and-seek."}, {"topic": "Observation Methods", "q": "In that same scenario with Peter, what is the BEHAVIOUR?", "options": ["Yelling and crying", "His peer saying no to hide-and-seek", "His peers returning to build blocks", "Walking into the classroom"], "ans": 0, "exp": "The target behavior observed in response to the antecedent is Peter yelling and crying."}, {"topic": "Observation Methods", "q": "What is the correct sequence of general procedures before and during Event Sampling?", "options": ["Select + Define the event in observable terms → Position yourself without disrupting play → Record using codes or narrative", "Record randomly → Guess what happened → Define the event", "Interrupt the children → Ask them to repeat the conflict → Write a summary", "Position yourself in the middle of the game → Lecturing children → Recording"], "ans": 0, "exp": "Clarity protects record quality: (1) Select & define the target event in observable terms, (2) Position yourself unobtrusively, (3) Record systematically."}, {"topic": "Observation Methods", "q": "What is a major limitation of ABC Narrative Event Sampling?", "options": ["It requires significant time/commitment, can burden unsupported teachers, and carries a risk of bias if the observer holds pre-assumptions", "It provides zero information about triggers or context", "It can only be used for children over age 12", "It never captures what happened before a behavior"], "ans": 0, "exp": "ABC sampling is time-intensive for unsupported teachers and vulnerable to bias if observers bring pre-drawn conclusions."}, {"topic": "Observation Methods", "q": "What is Time Sampling (時間取樣法)?", "options": ["Systematic recording of the frequency of an identified behavior within designated, uniform time intervals", "Writing a detailed story every time a child cries", "Administering a 2-hour standardized IQ test", "Collecting artwork at the end of each semester"], "ans": 0, "exp": "Time sampling tracks whether/how often a pre-selected behavior occurs during fixed, uniform time intervals (e.g., rotating 30-second intervals)."}, {"topic": "Observation Methods", "q": "Which types of quantitative data can Time Sampling efficiently track in ECE settings?", "options": ["Choices (where children play), Playmates (who they spend time with), and Duration (time spent in learning areas)", "Deep emotional trauma and subconscious thoughts", "Exact verbatim dialogue of a 20-minute dramatic play story", "Detailed antecedent-consequence triggers of rare tantrums"], "ans": 0, "exp": "Time sampling yields quantitative data on choices, playmates, duration in areas, and types of social play (onlooker, parallel, associative, cooperative)."}, {"topic": "Observation Methods", "q": "When should a teacher use Time Sampling WITH CAUTION?", "options": ["When the behavior is infrequent, when rich context/cause-and-effect is needed, or when focusing on toddlers", "When tracking frequent, easily observable behaviors across several children", "When collecting quantitative frequency data", "When comparing behavior across uniform intervals"], "ans": 0, "exp": "Time sampling works well for frequent, systematic, quantitative tracking, but should be used with caution when behaviors are infrequent, context/cause-effect matters, or toddlers are observed."}, {"topic": "Observation Methods", "q": "What is a key disadvantage of Time Sampling?", "options": ["It takes behavior out of context, does not explain causes or results, and misses behaviors occurring outside the timed intervals", "It takes far more writing effort than a full running record", "It cannot be used with multiple children", "It produces no quantitative data"], "ans": 0, "exp": "Because time sampling focuses on fixed intervals, it strips away context, does not reveal causes/consequences, and only works for frequent behaviors."}, {"topic": "Observation Methods", "q": "How does a Checklist (檢核表) differ from a Rating Scale (評定量表/等級量表)?", "options": ["A checklist records whether a clearly defined behavior/skill is present (yes/no), whereas a rating scale records the estimated degree or frequency of a characteristic", "A checklist uses 1–5 numerical ratings; a rating scale only uses yes/no boxes", "Checklists are only for parents; rating scales are only for children", "There is no difference between a checklist and a rating scale"], "ans": 0, "exp": "Checklists record presence/absence (observed or not), while rating scales capture degree or frequency (e.g., 1 = Rarely to 5 = Often)."}, {"topic": "Observation Methods", "q": "Why are 'anchored descriptors' important in a Rating Scale?", "options": ["Defining each number with a clear behavioral description helps keep ratings consistent across observations and observers", "They make the form look longer for parents", "They eliminate the need to observe the child", "They convert qualitative notes into IQ scores"], "ans": 0, "exp": "Anchored descriptors define each scale point (e.g., 1 Rarely to 5 Often) with clear descriptions so ratings remain objective and consistent."}, {"topic": "Observation Methods", "q": "What are the main limitations of a Checklist?", "options": ["Simple checkmarks lose context and detail, criteria may be interpreted inconsistently, and observer bias can affect decisions", "It takes hours to check a single box", "It cannot provide an overview across developmental areas", "It is impossible to use across different classroom settings"], "ans": 0, "exp": "While quick and convenient, checklists lose rich context/detail and can suffer from inconsistent interpretation or observer bias."}, {"topic": "Observation Methods", "q": "A teacher rotates 30-second observation intervals from Child 1 to Child 2 to Child 3, tallying whether each child is engaged in onlooker, parallel, associative, or cooperative play. Which method is this?", "options": ["Time Sampling", "Anecdotal Record", "ABC Event Sampling", "Portfolio Work Sample"], "ans": 0, "exp": "Rotating uniform 30-second intervals across children to tally categories of social play is a classic Time Sampling design."}, {"topic": "Observation Methods", "q": "In the example where Jamie bullied peers during the first 15 minutes of the morning, what did the teacher do after identifying the pattern through observation?", "options": ["Introduced a home-to-school transition activity to support nonaggressive interaction and continued observing to evaluate its success", "Expelled Jamie immediately without trying any support", "Stopped observing mornings altogether", "Gave Jamie a standardized math test"], "ans": 0, "exp": "A useful observation record leads to interpretation and thoughtful intervention—here, adding a transition activity and monitoring its impact."}, {"topic": "Observation Methods", "q": "Which observation tool can use numbers, faces, or symbols matched to a child's age to estimate degree or frequency?", "options": ["Graphic or numerical Rating Scale", "Running Record", "Anecdotal Narrative", "ABC Antecedent Log"], "ans": 0, "exp": "Rating scales can be graphic or numerical, using numbers, faces, or symbols to represent degree or frequency."}, {"topic": "Observation Methods", "q": "When writing an Anecdotal Record, why is it important to act 'like a careful journalist'?", "options": ["To capture who, what, where, when, and how using descriptive words, expressions, gestures, and direct quotes without personal bias", "To write dramatic headlines that entertain readers", "To interview neighbors about the child's family", "To publish the story in a newspaper"], "ans": 0, "exp": "Writing like a careful journalist ensures accurate, vivid, objective documentation of setting, actions, gestures, and direct quotes."}, {"topic": "Observation Methods", "q": "Which of the following is an advantage of Time Sampling?", "options": ["Takes less time than narrative recording, allows data on several children/behaviors at once, and provides quantitative data for analysis", "Preserves complete units of behavior in full narrative detail", "Reveals hidden psychological motives behind rare events", "Requires zero pre-planning of categories"], "ans": 0, "exp": "Time sampling is efficient, controlled, covers multiple children/behaviors, and yields quantitative interval/frequency data."}, {"topic": "Observation Methods", "q": "If a teacher wants to understand WHY a child suddenly starts biting whenever another child enters the dramatic play area, which method is most appropriate?", "options": ["ABC Narrative Event Sampling", "Time Sampling every 10 minutes", "A yes/no motor skills checklist", "A norm-referenced readiness test"], "ans": 0, "exp": "ABC event sampling captures the specific antecedent triggers and consequences surrounding a targeted challenging behavior like biting."}, {"topic": "Observation Methods", "q": "What is the main purpose of writing a formal observation/assessment report?", "options": ["Consolidate data for program planning, evaluate progress/transitions, communicate findings, and share useful information with families and service providers", "Create unnecessary paperwork for teachers", "Compare teachers' salaries", "Replace daily verbal greetings with parents"], "ans": 0, "exp": "Reports consolidate observation data to support planning, evaluate progress and transitions, and communicate clearly with families and specialists."}, {"topic": "Parent Conferences & Family Partnership", "q": "What is the main purpose of a Parent-Teacher Conference?", "options": ["A two-way exchange of information and perspectives to build a developmental overview of the child and strengthen the home-school partnership", "A one-way lecture where the teacher lists all the child's faults", "A formal legal hearing to discipline parents", "Collecting overdue tuition fees"], "ans": 0, "exp": "Parent conferences are mutual exchanges of information, support, and perspectives to form a holistic developmental overview and shared goals."}, {"topic": "Parent Conferences & Family Partnership", "q": "Which four developmental areas are summarized on a Parent Conference Form using records and portfolio work samples?", "options": ["Physical, cognitive, psychosocial, and creative", "Reading, spelling, arithmetic, and handwriting", "Obedience, neatness, punctuality, and silence", "Financial, medical, legal, and academic"], "ans": 0, "exp": "The conference form summarizes the child's development across four core areas: physical, cognitive, psychosocial, and creative."}, {"topic": "Parent Conferences & Family Partnership", "q": "How should a teacher BEGIN a parent conference after welcoming the family?", "options": ["Set a positive tone by sharing an outstanding strength or recent accomplishment of the child and inviting the parents' observations", "Immediately list every behavioral mistake the child made that month", "Compare the child negatively to an older sibling", "Hand the parents a blank form and stay silent"], "ans": 0, "exp": "Beginning with a child's strength or recent accomplishment sets a warm, positive tone and invites parents to share what they observe at home."}, {"topic": "Parent Conferences & Family Partnership", "q": "What is the recommended target duration for a standard parent-teacher conference session?", "options": ["About 30 minutes", "5 minutes standing at the door", "2.5 hours without breaks", "No time limit at all"], "ans": 0, "exp": "Teachers should schedule convenient times, provide child care if needed, aim for a 30-minute session, and start/end on time."}, {"topic": "Parent Conferences & Family Partnership", "q": "How should the physical seating environment be arranged for a parent conference?", "options": ["In a private location with comfortable chairs at the same height so everyone sits as equal partners", "The teacher sits behind a large elevated desk while parents sit on low child-sized stools", "In a crowded hallway where other parents can overhear", "Standing near the playground gate"], "ans": 0, "exp": "A private location with comfortable chairs of the same height promotes confidentiality, equality, and open communication."}, {"topic": "Parent Conferences & Family Partnership", "q": "Why should teachers use 'understandable language' rather than heavy technical jargon during parent conferences?", "options": ["To ensure clear, accessible communication so parents feel comfortable sharing views and collaborating on goals", "Because parents are not interested in their child's development", "To keep the meeting under two minutes", "Because teachers do not know professional terms"], "ans": 0, "exp": "Speaking in clear, understandable language builds trust and ensures mutual understanding."}, {"topic": "Parent Conferences & Family Partnership", "q": "During a parent conference, how does the teacher use the child's Portfolio?", "options": ["Opens the portfolio, explains what it holds, and shares selected anecdotes and work samples to illustrate the child's growth", "Keeps the portfolio locked in a cabinet so parents cannot see it", "Only shows incomplete or torn worksheets", "Asks parents to grade the portfolio with a red pen"], "ans": 0, "exp": "Opening the portfolio and sharing selected work samples and anecdotes provides concrete evidence of the child's learning journey."}, {"topic": "Parent Conferences & Family Partnership", "q": "Which active listening behaviors are recommended for teachers during a parent conference?", "options": ["Make eye contact, lean forward, nod to parents' comments, listen attentively, and jot down parents' inputs and concerns", "Check text messages on their phone while parents speak", "Interrupt parents whenever they share a different view", "Look at the clock repeatedly"], "ans": 0, "exp": "Eye contact, leaning forward, nodding, attentive listening, and noting parents' observations demonstrate genuine respect and partnership."}, {"topic": "Parent Conferences & Family Partnership", "q": "How should a teacher conclude a parent-teacher conference?", "options": ["Summarize the discussion, develop shared goals together based on the information shared, and make plans for follow-up contact", "Walk out of the room abruptly when the timer rings", "Tell parents that school and home have nothing in common", "Give parents a list of unilateral demands"], "ans": 0, "exp": "Conferences conclude by summarizing key points, agreeing on shared goals for the child, and planning further contact or follow-up calls."}, {"topic": "Parent Conferences & Family Partnership", "q": "Why is privacy critical when selecting a location for a parent conference?", "options": ["To protect family confidentiality so no one else can overhear sensitive discussions and there are no interruptions", "So the teacher can speak loudly without waking napping children", "Because parents are not allowed inside classrooms", "To hide the classroom environment from parents"], "ans": 0, "exp": "Confidentiality and freedom from interruptions allow parents and teachers to speak candidly about the child's needs."}, {"topic": "Parent Conferences & Family Partnership", "q": "In the Conference Form model (Teacher perspective + Family perspective → Shared goals), what is the teacher's role?", "options": ["The teacher plays a key role in fostering partnership and actively seeks advice and insights from parents for the child's benefit", "The teacher acts as the sole expert who ignores family input", "The teacher avoids discussing any areas needing growth", "The teacher delegates all goal-setting to the school principal"], "ans": 0, "exp": "The teacher facilitates a genuine partnership, exchanging viewpoints and seeking parental insights to support the child."}, {"topic": "Parent Conferences & Family Partnership", "q": "Why does a teacher ask parents, 'What do you see her doing at home?' after sharing a school strength?", "options": ["To invite parents' observations, compare behaviors across home and school contexts, and build mutual dialogue", "To test whether parents are paying attention at home", "Because the teacher has no observation notes of their own", "To change the subject away from the child"], "ans": 0, "exp": "Inviting parents to share what they see at home bridges home-school contexts and builds collaborative dialogue."}, {"topic": "Parent Conferences & Family Partnership", "q": "What practical support can a school offer to help working parents attend scheduled conferences?", "options": ["Offer convenient conference times and provide child care if needed", "Fine parents who arrive 5 minutes late", "Hold conferences only at 2:00 PM on weekdays with no flexibility", "Require parents to bring a doctor's note to reschedule"], "ans": 0, "exp": "Offering convenient scheduling and child care support removes barriers for working families."}, {"topic": "Parent Conferences & Family Partnership", "q": "When should a teacher prepare the conference form and organize the child's work samples?", "options": ["Before the conference starts, so all documentation is ready and arranged in an organized manner", "While the parents are sitting in front of them waiting", "One week after the conference ends", "Only if a parent complains"], "ans": 0, "exp": "Being thoroughly prepared with an organized conference form, anecdotes, and work samples ensures a smooth, respectful, and productive 30-minute meeting."}];
+
+let currentQuestions = [];
+let answeredCount = 0;
+let correctCount = 0;
+const letters = ['A', 'B', 'C', 'D'];
+
+function shuffleArray(array) {
+  const arr = [...array];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function startNewQuiz() {
+  answeredCount = 0;
+  correctCount = 0;
+  updateStats();
+  document.getElementById('summaryCard').classList.remove('show');
+
+  const selected = shuffleArray(QUESTION_BANK).slice(0, 20);
+
+  currentQuestions = selected.map(item => {
+    const indexedOptions = item.options.map((text, idx) => ({
+      text,
+      isCorrect: idx === item.ans
+    }));
+    const shuffledOptions = shuffleArray(indexedOptions);
+    const newAnsIndex = shuffledOptions.findIndex(o => o.isCorrect);
+    return {
+      topic: item.topic,
+      q: item.q,
+      options: shuffledOptions.map(o => o.text),
+      ans: newAnsIndex,
+      exp: item.exp,
+      userChoice: null
+    };
+  });
+
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderQuiz() {
+  const container = document.getElementById('quizContainer');
+  container.innerHTML = '';
+
+  currentQuestions.forEach((item, qIdx) => {
+    const card = document.createElement('div');
+    card.className = 'question-card';
+    card.id = `card-${qIdx}`;
+
+    let optionsHtml = '';
+    item.options.forEach((optText, oIdx) => {
+      optionsHtml += `
+        <button class="option-btn" id="opt-${qIdx}-${oIdx}" onclick="selectAnswer(${qIdx}, ${oIdx})">
+          <span class="option-letter">${letters[oIdx]}</span>
+          <span>${optText}</span>
+        </button>
+      `;
+    });
+
+    card.innerHTML = `
+      <div class="q-header">
+        <span class="q-num">Question ${qIdx + 1} of 20</span>
+        <span class="q-topic">${item.topic}</span>
+      </div>
+      <div class="q-text">${item.q}</div>
+      <div class="options-list">${optionsHtml}</div>
+      <div class="feedback" id="fb-${qIdx}"></div>
+    `;
+
+    container.appendChild(card);
+  });
+}
+
+function selectAnswer(qIdx, selectedIdx) {
+  const item = currentQuestions[qIdx];
+  if (item.userChoice !== null) return;
+
+  item.userChoice = selectedIdx;
+  answeredCount++;
+
+  const isCorrect = selectedIdx === item.ans;
+  if (isCorrect) correctCount++;
+
+  const card = document.getElementById(`card-${qIdx}`);
+  card.classList.add(isCorrect ? 'answered-correct' : 'answered-wrong');
+
+  item.options.forEach((_, oIdx) => {
+    const btn = document.getElementById(`opt-${qIdx}-${oIdx}`);
+    btn.disabled = true;
+    if (oIdx === item.ans) {
+      btn.classList.add('correct');
+    } else if (oIdx === selectedIdx && !isCorrect) {
+      btn.classList.add('wrong');
+    }
+  });
+
+  const fb = document.getElementById(`fb-${qIdx}`);
+  fb.classList.add('show', isCorrect ? 'correct' : 'wrong');
+  const correctLetter = letters[item.ans];
+  fb.innerHTML = isCorrect
+    ? `<strong>✓ Correct!</strong> ${item.exp}`
+    : `<strong>✗ Incorrect.</strong> The correct answer is <strong>${correctLetter}</strong>. ${item.exp}`;
+
+  updateStats();
+
+  if (answeredCount === 20) {
+    showSummary();
+  }
+}
+
+function revealAll() {
+  currentQuestions.forEach((item, qIdx) => {
+    if (item.userChoice === null) {
+      item.userChoice = -1;
+      answeredCount++;
+      item.options.forEach((_, oIdx) => {
+        const btn = document.getElementById(`opt-${qIdx}-${oIdx}`);
+        btn.disabled = true;
+        if (oIdx === item.ans) btn.classList.add('correct');
+      });
+      const fb = document.getElementById(`fb-${qIdx}`);
+      fb.classList.add('show', 'correct');
+      fb.innerHTML = `<strong>Answer: ${letters[item.ans]}.</strong> ${item.exp}`;
+    }
+  });
+  updateStats();
+}
+
+function updateStats() {
+  document.getElementById('progressText').textContent = `Answered: ${answeredCount} / 20`;
+  document.getElementById('scoreText').textContent = `Score: ${correctCount}`;
+}
+
+function showSummary() {
+  const pct = Math.round((correctCount / 20) * 100);
+  document.getElementById('finalScoreDisplay').textContent = `${correctCount} / 20 (${pct}%)`;
+  let msg = '';
+  if (pct >= 85) msg = 'Excellent mastery of ECE2003 concepts! You are well prepared for the final test.';
+  else if (pct >= 70) msg = 'Great job! Review the explanations above for any missed items and try another round.';
+  else msg = 'Good practice! Review your revision notes and click below to try another random set of 20 questions.';
+  document.getElementById('finalMessage').textContent = msg;
+  const summary = document.getElementById('summaryCard');
+  summary.classList.add('show');
+  summary.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+startNewQuiz();
+</script>
+
+</body>
+</html>
